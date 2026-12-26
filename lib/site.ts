@@ -2,7 +2,7 @@ export const site = {
   name: "Jetson Developer Hub",
   brand: "Jetson Developer Hub by Collabnix",
   tagline: "Everything You Need to Build AI at the Edge.",
-  url: "https://nvidiajetson.collabnix.com",
+  url: "https://jetson.collabnix.com",
   description:
     "Independent, hardware-verified developer hub for NVIDIA Jetson: commands, containers, AI model compatibility, benchmarks and troubleshooting, tested on a physical Jetson AGX Thor.",
   github: "https://github.com/ajeetraina/nvidiajetson",
