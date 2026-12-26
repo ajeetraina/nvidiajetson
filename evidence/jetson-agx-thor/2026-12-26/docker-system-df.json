@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "docker-system-df",
+  "title": "Show Docker disk usage",
+  "command": "docker system df",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 313,
+  "testedAt": "2026-12-26T06:15:15.107Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          29        5         41.92GB   40.69GB (97%)\nContainers      5         3         19.25GB   175.7MB (0%)\nLocal Volumes   2         2         15.37GB   0B (0%)\nBuild Cache     82        0         40.37kB   40.37kB\n",
+  "stderr": "",
+  "notes": null
+}

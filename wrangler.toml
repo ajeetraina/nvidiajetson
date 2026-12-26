@@ -1,0 +1,5 @@
+# Cloudflare Pages configuration (static output). Deploy only after maintainer approval:
+#   npm run build && npx wrangler pages deploy out --project-name nvidiajetson-hub
+name = "nvidiajetson-hub"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-01"

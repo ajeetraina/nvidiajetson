@@ -1,0 +1,39 @@
+---
+title: Jetson AGX Orin
+description: Jetson AGX Orin specifications, supported JetPack releases (5.1, 6.x and 7.2+), typical use cases and differences from Jetson Thor. Specs checked against NVIDIA sources.
+family: Orin
+lifecycle: current
+order: 2
+specs:
+  - { label: AI performance, value: "275 TOPS (64GB module)" }
+  - { label: GPU, value: "2048-core NVIDIA Ampere GPU, 64 Tensor Cores" }
+  - { label: CPU, value: "12-core Arm Cortex-A78AE, up to 2.2 GHz" }
+  - { label: Memory, value: "64 GB 256-bit LPDDR5, 204.8 GB/s" }
+  - { label: Power, value: "15 W – 60 W" }
+jetpack: ["5.1.x", "6.x", "7.2.x"]
+maxJetpack: "7.2.2"
+useCases: [Autonomous mobile robots, Multi-stream video analytics, Local LLMs up to mid-size, Industrial inspection]
+lifecycleNote: Commercial Orin modules are listed as available through January 2032.
+references:
+  - title: Jetson Orin product page
+    url: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/
+  - title: JetPack 7.2 archive (adds Orin to JetPack 7)
+    url: https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.2
+  - title: Jetson product lifecycle
+    url: https://developer.nvidia.com/embedded/lifecycle
+verification:
+  status: documentation-verified
+  scope: Specifications from NVIDIA product pages. We don't have an AGX Orin on hand, so no commands are hardware-verified on it.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## JetPack options in 2026
+
+AGX Orin is the only family with three supported JetPack lines: **5.1.x** (Ubuntu 20.04), **6.x** (Ubuntu 22.04) and, since JetPack 7.2, **7.2.x**, which puts Orin on the same foundation as Thor. Pick based on your container images. Most community images still target L4T r36 (JetPack 6).
+
+JetPack 7.2 also adds a MAXN_SUPER mode for the **AGX Orin 32GB** module.
+
+## Commands that differ from Thor
+
+On JetPack 5 and 6, Orin has no `nvidia-smi` for the integrated GPU. Use [`tegrastats`](/commands/tegrastats/), which also reports `GR3D_FREQ` GPU load on Orin. Power mode IDs differ too; read `/etc/nvpmodel.conf` before you use [`nvpmodel`](/commands/nvpmodel/).

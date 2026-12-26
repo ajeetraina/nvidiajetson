@@ -1,0 +1,42 @@
+---
+title: lscpu
+description: Inspect Jetson CPU cores, clusters, frequencies, caches and instruction-set features with lscpu. Real 14-core Jetson AGX Thor output.
+command: lscpu
+category: System information
+syntax: "lscpu [-e] [-J]"
+options:
+  - flag: "-e"
+    description: Extended per-CPU table including online state and min/max MHz.
+  - flag: "-J"
+    description: JSON output for scripts.
+examples:
+  - title: CPU summary (vulnerability and flag lines filtered)
+    code: lscpu | grep -vE '^Vulnerability|^Flags'
+    evidence: jetson-agx-thor/2026-12-26/lscpu
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only.
+errors:
+  - error: "Model name: -"
+    cause: lscpu's model-name database may not recognise newer Arm cores.
+    fix: Use the device tree or NVIDIA's module specifications to identify the core type.
+related: [free, uname, device-tree-model, tegrastats]
+references:
+  - title: lscpu(1) manual page
+    url: https://man7.org/linux/man-pages/man1/lscpu.1.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/lscpu]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## What Thor reports
+
+Our AGX Thor shows **14 cores in one cluster, one thread per core, up to 2601 MHz**, with 1 MiB of L2 per core. `Model name` shows `-`: this util-linux release doesn't name the core (NVIDIA specifies it as Arm Neoverse-V3AE).
+
+The flags line, filtered above for brevity, includes `sve2`, `bf16` and `i8mm`. These are vector and matrix extensions that CPU inference runtimes like llama.cpp can use.

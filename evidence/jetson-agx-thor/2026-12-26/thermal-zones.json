@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "thermal-zones",
+  "title": "Read thermal zone temperatures",
+  "command": "for z in /sys/class/thermal/thermal_zone*; do printf '%-16s %s\\n' \"$(cat $z/type)\" \"$(cat $z/temp)\"; done",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 357,
+  "testedAt": "2026-12-26T06:15:13.181Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "tj-thermal       41218\ngpu-thermal      41093\ncpu-thermal      39562\nsoc012-thermal   39187\nsoc345-thermal   41156\n",
+  "stderr": "",
+  "notes": null
+}

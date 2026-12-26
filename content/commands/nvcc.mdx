@@ -1,0 +1,54 @@
+---
+title: nvcc
+description: Check the CUDA compiler version on Jetson Thor. Why nvcc can be missing on the host, and how to get CUDA 13.0 nvcc from a container. Real output.
+command: nvcc --version
+category: CUDA
+syntax: "nvcc --version | nvcc [options] file.cu -o file"
+options:
+  - flag: "--version"
+    description: Print the CUDA compiler release.
+  - flag: "-arch=<sm_XX>"
+    description: Target GPU architecture when compiling.
+examples:
+  - title: On the host (toolkit not installed on our unit)
+    code: nvcc --version
+    evidence: jetson-agx-thor/2026-12-26/nvcc-host
+  - title: Inside the CUDA 13.0 devel container
+    code: docker run --rm nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvcc --version
+    evidence: jetson-agx-thor/2026-12-26/nvcc-container
+  - title: Check that the CUDA driver library exists on the host
+    code: ldconfig -p | grep -E 'libcuda\.so'
+    evidence: jetson-agx-thor/2026-12-26/libcuda
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano]
+jetpack: ["5.x", "6.x", "7.x"]
+safety: Read-only.
+errors:
+  - error: "nvcc: command not found"
+    cause: Either the CUDA toolkit isn't installed (nvidia-jetpack missing) or /usr/local/cuda/bin isn't on PATH.
+    fix: Check ls /usr/local/cuda*/bin/nvcc. If absent, install JetPack components or use a CUDA devel container.
+related: [jetpack-version, nvidia-smi, docker-run-gpus]
+references:
+  - title: CUDA Toolkit documentation
+    url: https://docs.nvidia.com/cuda/
+  - title: NGC CUDA container
+    url: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/cuda
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  cuda: "13.0"
+  evidence: [jetson-agx-thor/2026-12-26/nvcc-host, jetson-agx-thor/2026-12-26/nvcc-container, jetson-agx-thor/2026-12-26/libcuda]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Driver vs toolkit
+
+Two different things share the "CUDA" name:
+
+- **Driver** (`libcuda.so`): present on our Thor host. `nvidia-smi` reports CUDA 13.0 support.
+- **Toolkit** (`nvcc`, headers, libraries): absent on our host, because the `nvidia-jetpack` meta-package isn't installed.
+
+You can run CUDA programs in containers (the container brings the toolkit and the host provides the driver), or install the toolkit with JetPack. Our unit's container reports **CUDA compilation tools, release 13.0, V13.0.48**.

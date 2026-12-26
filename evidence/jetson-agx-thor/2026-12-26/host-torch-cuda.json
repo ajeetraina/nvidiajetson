@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "host-torch-cuda",
+  "title": "Check PyTorch CUDA on host Python",
+  "command": "python3 -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())'",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 1659,
+  "testedAt": "2026-12-26T06:15:17.600Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "2.9.0+cpu None False\n",
+  "stderr": "",
+  "notes": null
+}

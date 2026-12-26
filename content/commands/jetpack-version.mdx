@@ -1,0 +1,43 @@
+---
+title: Check JetPack version
+description: Check whether the nvidia-jetpack meta-package is installed and which L4T core version you run, using apt-cache and dpkg-query on Jetson.
+command: apt-cache policy nvidia-jetpack
+category: JetPack
+syntax: "apt-cache policy nvidia-jetpack && dpkg-query -W nvidia-l4t-core"
+examples:
+  - title: Check the JetPack meta-package and L4T core package
+    code: |
+      apt-cache policy nvidia-jetpack | head -3
+      dpkg-query -W nvidia-l4t-core
+    evidence: jetson-agx-thor/2026-12-26/jetpack-version
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano]
+jetpack: ["5.x", "6.x", "7.x"]
+safety: Read-only. Don't confuse with 'sudo apt install nvidia-jetpack', which downloads several gigabytes.
+errors:
+  - error: "Installed: (none)"
+    cause: The board was flashed with Jetson Linux only, or JetPack components were never installed.
+    fix: "sudo apt update && sudo apt install nvidia-jetpack installs CUDA, cuDNN, TensorRT and friends matching your L4T release. Plan for several GB of downloads."
+related: [nv-tegra-release, nvcc, uname]
+references:
+  - title: JetPack 7.0 archive and component versions
+    url: https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.0
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/jetpack-version]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Why "Installed: (none)" is common
+
+Our Thor reports `Installed: (none)` with candidate `7.0-b128`, alongside `nvidia-l4t-core 38.2.0`. So the OS layer (Jetson Linux 38.2) is present, but the **JetPack SDK meta-package is not**. On this unit that means:
+
+- no host CUDA toolkit (`nvcc` missing);
+- no host cuDNN or TensorRT;
+- the GPU still works through containers (see [GPU in Docker](/commands/docker-run-gpus/)).
+
+There's no single "JetPack version" file. Report both the L4T release and the meta-package state.

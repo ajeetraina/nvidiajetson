@@ -1,0 +1,35 @@
+---
+title: cat /proc/device-tree/model
+description: Identify exactly which Jetson module and carrier board you are on by reading the device tree model and compatible strings. Real AGX Thor output.
+command: cat /proc/device-tree/model
+category: System information
+syntax: "tr -d '\\0' </proc/device-tree/model; echo"
+examples:
+  - title: Print the board model
+    code: tr -d '\0' </proc/device-tree/model; echo
+    evidence: jetson-agx-thor/2026-12-26/device-model
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only.
+errors:
+  - error: "Garbled character at the end of output"
+    cause: Device tree strings are NUL-terminated.
+    fix: Strip NULs with tr -d '\0' as shown.
+related: [nv-tegra-release, lscpu, uname]
+references:
+  - title: Linux kernel documentation, Open Firmware and Device Tree
+    url: https://docs.kernel.org/devicetree/usage-model.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/device-model]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Use it in scripts
+
+`/proc/device-tree/model` is the most reliable way for a script to tell an AGX Thor from an Orin Nano before choosing container tags or power modes. For finer detail, read `/proc/device-tree/compatible`. On our unit it lists `nvidia,p4071-0000+p3834-0008` (carrier + module) and `nvidia,tegra264` (the SoC).

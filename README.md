@@ -34,28 +34,46 @@ An independent, hardware-backed knowledge portal for NVIDIA Jetson developers: c
 
 Full details: [`inventory/jetson-agx-thor.md`](inventory/jetson-agx-thor.md) · Compatibility notes: [`docs/thor-compatibility-report.md`](docs/thor-compatibility-report.md)
 
+## Run locally
+
+```bash
+npm install
+npm run dev            # http://localhost:3000 (development)
+npm run build          # static export to out/
+npm start              # serve out/ exactly as production would
+npm run check          # content validation, lint, type-check, tests
+```
+
 ## Project status
 
 | Phase | Status |
 |---|---|
 | 1. Device connection & hardware inventory | ✅ Done |
-| 2. Hardware validation framework | ⏳ Next |
-| 3. Command knowledge base (100 commands, 30 validated) | Planned |
-| 4. AI use-case experiments (Ollama, llama.cpp, vLLM, YOLO, ROS 2…) | Planned |
-| 5. Website (Next.js, TypeScript, Tailwind, MDX, Cloudflare Pages) | Planned |
-| 6. SEO & structured data | Planned |
-| 7. CI: linting, content validation, link checks | Planned |
-| 8. Editorial workflow with human review | Planned |
+| 2. Hardware validation framework (`scripts/thor/run.mjs`) | ✅ 37 read-only experiments captured |
+| 3. Command knowledge base | 🟡 23 commands (19 hardware verified); target 100 |
+| 4. AI use-case experiments | 🟡 PyTorch verified; LLM runtimes pending approval |
+| 5. Website (Next.js 16, Tailwind 4, MDX, static export) | 🟡 v1 running locally |
+| 6. SEO & structured data | 🟡 Sitemap, canonical URLs, JSON-LD, RSS done; keyword research pending |
+| 7. CI: validation, link checks, build | ✅ `.github/workflows/` |
+| 8. Editorial workflow | ✅ [`docs/editorial-workflow.md`](docs/editorial-workflow.md) |
 
 ## Repository layout
 
 ```
-inventory/      Sanitized hardware inventories (JSON + Markdown)
-docs/           Compatibility reports and project docs
-evidence/       Sanitized experiment evidence (raw output is gitignored)
+app/                 Next.js routes (static export)
+components/          UI components (shadcn-style primitives in components/ui)
+content/<type>/      MDX content with validated frontmatter (commands, devices, models, ...)
+evidence/<device>/   Sanitized experiment evidence (JSON), rendered directly into pages
+experiments/         Experiment definitions for the hardware runner
+lib/                 Schemas (zod), content loaders, SEO helpers
+schemas/             JSON Schema exported from lib/schemas.ts
+scripts/             Validation, reporting, schema export, hardware runner (scripts/thor)
+tests/               Unit tests
+docs/                Architecture, editorial workflow, deployment, compatibility report
+inventory/           Hardware inventory
 ```
 
-More directories (`app/`, `content/`, `experiments/`, `schemas/`, `scripts/`, `tests/`) will be added as the phases land.
+See [`docs/architecture.md`](docs/architecture.md) for the information architecture and design system.
 
 ## Contributing
 

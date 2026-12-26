@@ -1,0 +1,30 @@
+---
+title: Ollama (container)
+description: The official Ollama container image for running local LLMs. Documented run command and the status of Jetson Thor GPU support, which is pending validation.
+image: ollama/ollama
+tag: latest
+category: Local LLMs
+architectures: [linux/arm64, linux/amd64]
+pull: docker pull ollama/ollama
+run: docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+gpu: "--gpus=all per Ollama's Docker documentation. Whether this image uses the Jetson Thor GPU on JetPack 7 is untested by us."
+env:
+  - name: OLLAMA_HOST
+    description: Bind address for the API server (defaults to 127.0.0.1:11434 outside containers).
+source: https://github.com/ollama/ollama
+related: [docker-run-gpus, df]
+references:
+  - title: Ollama Docker documentation
+    url: https://docs.ollama.com/docker
+verification:
+  status: not-yet-tested
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  scope: Not pulled or run on our Thor yet. Commands come from Ollama's documentation.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Validation plan
+
+Before we mark this verified we'll capture: the image digest; GPU detection in `ollama serve` logs; `nvidia-smi` utilization during generation; and tokens per second with a fixed model, quantization, prompt and context length. Results will appear in [Benchmarks](/benchmarks/) with full methodology. Until then, treat GPU acceleration on Thor as **unknown**.

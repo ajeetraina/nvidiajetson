@@ -1,0 +1,33 @@
+---
+title: Jetson AGX Xavier
+description: Jetson AGX Xavier specifications (30 TOPS, Volta GPU), final supported JetPack 5.1.x, lifecycle status and migration advice for legacy deployments.
+family: Xavier
+lifecycle: legacy
+order: 5
+specs:
+  - { label: AI performance, value: "30 TOPS" }
+  - { label: GPU, value: "512-core NVIDIA Volta GPU, 64 Tensor Cores" }
+  - { label: CPU, value: "8-core NVIDIA Carmel Arm v8.2" }
+  - { label: Memory, value: "32 GB 256-bit LPDDR4x, 136.5 GB/s" }
+  - { label: Power modes, value: "10 W | 15 W | 30 W" }
+jetpack: ["4.6.x", "5.1.x"]
+maxJetpack: "5.1.x"
+useCases: [Existing robotics deployments, Legacy video analytics]
+lifecycleNote: AGX Xavier 32GB/Industrial is listed as available through July 2027; the 64GB module reached EOL in January 2025.
+references:
+  - title: Jetson AGX Xavier product page
+    url: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-agx-xavier
+  - title: JetPack archive
+    url: https://developer.nvidia.com/embedded/jetpack-archive
+  - title: Jetson product lifecycle
+    url: https://developer.nvidia.com/embedded/lifecycle
+verification:
+  status: documentation-verified
+  scope: Specifications from NVIDIA sources. Not on hand.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Legacy status
+
+Xavier's software line ends at **JetPack 5.1.x**. There's no JetPack 6 or 7, so newer CUDA, TensorRT and Ubuntu releases aren't available. For new projects, start on Orin or Thor. For existing fleets, pin your container images to L4T r35 tags and plan migration before the module's last-ship date.

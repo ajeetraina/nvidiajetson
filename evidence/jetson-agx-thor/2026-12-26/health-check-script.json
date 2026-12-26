@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "health-check-script",
+  "title": "Run the jetson-health-check.sh snippet",
+  "command": "#!/usr/bin/env bash\n# jetson-health-check.sh: one-screen summary of a Jetson's state. Read-only.\nset -u\nmodel=$(tr -d '\\0' </proc/device-tree/model 2>/dev/null || echo unknown)\nl4t=$(head -1 /etc/nv_tegra_release 2>/dev/null | sed -E 's/^# R([0-9]+) \\(release\\), REVISION: ([0-9.]+).*/\\1.\\2/')\njp=$(dpkg-query -W -f='${Version}' nvidia-jetpack 2>/dev/null || echo \"not installed\")\nmode=$(nvpmodel -q 2>/dev/null | head -1 | sed 's/NV Power Mode: //')\nmem=$(free -h | awk '/^Mem:/ {print $3 \" used / \" $2 \" total\"}')\ndisk=$(df -h / | awk 'NR==2 {print $4 \" free of \" $2}')\ngpu=$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>/dev/null || echo \"nvidia-smi unavailable\")\necho \"Model        : $model\"\necho \"Jetson Linux : R$l4t\"\necho \"JetPack pkg  : $jp\"\necho \"Power mode   : ${mode:-unknown}\"\necho \"GPU          : $gpu\"\necho \"Memory       : $mem\"\necho \"Root disk    : $disk\"\necho \"Temperatures :\"\nfor z in /sys/class/thermal/thermal_zone*; do\n  printf '  %-15s %5.1f C\\n' \"$(cat \"$z/type\")\" \"$(awk '{print $1/1000}' \"$z/temp\")\"\ndone\n",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 314,
+  "testedAt": "2026-12-26T06:24:57.655Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "Model        : NVIDIA Jetson AGX Thor Developer Kit\nJetson Linux : R38.2.0\nJetPack pkg  : not installed\nPower mode   : 120W\nGPU          : NVIDIA Thor, 580.00\nMemory       : 5.1Gi used / 122Gi total\nRoot disk    : 678G free of 937G\nTemperatures :\n  tj-thermal       40.8 C\n  gpu-thermal      40.8 C\n  cpu-thermal      39.1 C\n  soc012-thermal   38.6 C\n  soc345-thermal   40.8 C\n",
+  "stderr": "",
+  "notes": "Exact contents of content/snippets/jetson-health-check.sh piped to bash."
+}

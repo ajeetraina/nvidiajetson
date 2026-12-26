@@ -1,0 +1,63 @@
+---
+title: docker run --gpus all
+description: Give a Docker container GPU access on Jetson Thor with --gpus all or the NVIDIA default runtime. Real JetPack 7 output and the CDI failure mode.
+command: docker run --gpus all
+category: Docker
+syntax: "docker run --rm --gpus all <image> <command>"
+options:
+  - flag: "--gpus all"
+    description: Request all GPUs through the NVIDIA Container Toolkit.
+  - flag: "--runtime nvidia"
+    description: Select the NVIDIA runtime explicitly (not needed when it is the default).
+  - flag: "--device nvidia.com/gpu=all"
+    description: CDI-style device request. Only works after a CDI spec is generated.
+examples:
+  - title: Explicit --gpus all (recommended in tutorials)
+    code: docker run --rm --gpus all nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvidia-smi -L
+    evidence: jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag
+  - title: No flag, relying on default-runtime nvidia
+    code: docker run --rm nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
+    evidence: jetson-agx-thor/2026-12-26/docker-gpu-default-runtime
+  - title: CDI device request without a CDI spec (expected failure)
+    code: docker run --rm --device nvidia.com/gpu=all ubuntu:22.04 true
+    evidence: jetson-agx-thor/2026-12-26/docker-cdi-device
+devices: [Jetson AGX Thor]
+jetpack: ["7.x"]
+safety: Runs a disposable container (--rm). Pulling CUDA images downloads several GB the first time.
+errors:
+  - error: "CDI device injection failed: unresolvable CDI devices nvidia.com/gpu=all"
+    cause: No CDI specification exists in /etc/cdi or /var/run/cdi.
+    fix: Use --gpus all, or generate a spec with sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml.
+  - error: "could not select device driver \"\" with capabilities: [[gpu]]"
+    cause: NVIDIA Container Toolkit missing or not registered with Docker.
+    fix: Install the toolkit and run sudo nvidia-ctk runtime configure --runtime=docker, then restart Docker.
+related: [docker-info, nvidia-ctk, docker-compose-gpu, nvidia-smi, nvcc]
+references:
+  - title: Docker documentation, GPU access
+    url: https://docs.docker.com/engine/containers/resource_constraints/#gpu
+  - title: NVIDIA Container Toolkit, CDI support
+    url: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  cuda: "13.0"
+  evidence: [jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag, jetson-agx-thor/2026-12-26/docker-gpu-default-runtime, jetson-agx-thor/2026-12-26/docker-cdi-device]
+published: "2026-12-26"
+updated: "2026-12-26"
+featured: true
+---
+
+## Three ways to ask for the GPU, tested
+
+We tried all three request styles on the same Thor (NVIDIA Container Toolkit 1.18.0-rc.4):
+
+| Request | Result on our unit |
+|---|---|
+| `--gpus all` | ✅ Works |
+| *(no flag)* | ✅ Works, because `nvidia` is the default runtime |
+| `--device nvidia.com/gpu=all` | ❌ Fails: no CDI spec generated |
+
+**Thor vs Orin:** Thor uses the unified (SBSA) CUDA stack, so standard `nvcr.io/nvidia/cuda` arm64 images run directly. You don't need the Jetson-specific `l4t-*` base images that Orin guides use. Images built for JetPack 6 / L4T r36 are **not** valid targets on Thor.

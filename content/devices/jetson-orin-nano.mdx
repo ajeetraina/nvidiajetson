@@ -1,0 +1,34 @@
+---
+title: Jetson Orin Nano Super
+description: Jetson Orin Nano Super Developer Kit specifications (67 TOPS, 8 GB), JetPack support, price and what it can realistically run for local AI.
+family: Orin
+lifecycle: current
+order: 4
+specs:
+  - { label: AI performance, value: "67 TOPS (INT8, sparse)" }
+  - { label: GPU, value: "1024-core NVIDIA Ampere GPU, 32 Tensor Cores" }
+  - { label: CPU, value: "6-core Arm Cortex-A78AE, up to 1.7 GHz" }
+  - { label: Memory, value: "8 GB 128-bit LPDDR5, 102 GB/s" }
+  - { label: Power, value: "7 W – 25 W" }
+  - { label: Price, value: "$249 (developer kit, NVIDIA Marketplace)" }
+jetpack: ["6.x", "7.2.x"]
+maxJetpack: "7.2.2"
+useCases: [Learning and prototyping, Small vision models, Small quantized LLMs, Education]
+lifecycleNote: Commercial Orin modules are listed as available through January 2032.
+references:
+  - title: Jetson Orin Nano Super Developer Kit
+    url: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/
+  - title: Orin Nano Developer Kit gets a Super boost
+    url: https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/
+verification:
+  status: documentation-verified
+  scope: Specifications from NVIDIA sources. Not on hand.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Memory is the constraint
+
+With 8 GB shared between CPU and GPU, the Orin Nano Super is best suited to small, quantized models. As a rule of thumb, model weights plus KV cache plus the OS must fit in about 8 GB. Check headroom with [`free -h`](/commands/free/) before loading a model.
+
+From JetPack 7.2 the SD card image is gone; flashing uses NVIDIA's unified ISO instead.

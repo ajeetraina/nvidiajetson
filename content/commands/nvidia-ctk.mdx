@@ -1,0 +1,53 @@
+---
+title: nvidia-ctk
+description: Use the NVIDIA Container Toolkit CLI on Jetson to check its version, register the Docker runtime and list or generate CDI device specs. Real Thor output.
+command: nvidia-ctk
+category: Docker
+syntax: "nvidia-ctk [--version] | nvidia-ctk runtime configure --runtime=docker | nvidia-ctk cdi {list|generate}"
+options:
+  - flag: "--version"
+    description: Print toolkit version and commit.
+  - flag: "runtime configure --runtime=docker"
+    description: Add the nvidia runtime to /etc/docker/daemon.json (requires sudo and a Docker restart).
+  - flag: "cdi list"
+    description: List CDI devices from generated specs.
+  - flag: "cdi generate --output=<file>"
+    description: Generate a CDI spec so --device nvidia.com/gpu=all works (requires sudo).
+examples:
+  - title: Toolkit version
+    code: nvidia-ctk --version
+    evidence: jetson-agx-thor/2026-12-26/nvidia-ctk-version
+  - title: List CDI devices
+    code: nvidia-ctk cdi list
+    evidence: jetson-agx-thor/2026-12-26/nvidia-ctk-cdi-list
+  - title: Generate a CDI spec
+    code: sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+    note: Documented usage. Not run on our unit (requires sudo and changes system configuration).
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano]
+jetpack: ["6.x", "7.x"]
+safety: --version and cdi list are read-only. runtime configure and cdi generate modify system configuration; back up /etc/docker/daemon.json first.
+errors:
+  - error: "Found 0 CDI devices"
+    cause: No CDI spec has been generated yet.
+    fix: Run sudo nvidia-ctk cdi generate, or keep using --gpus all with the legacy runtime.
+related: [docker-run-gpus, docker-info, docker-compose-gpu]
+references:
+  - title: NVIDIA Container Toolkit documentation
+    url: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html
+  - title: CDI support in the NVIDIA Container Toolkit
+    url: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/nvidia-ctk-version, jetson-agx-thor/2026-12-26/nvidia-ctk-cdi-list]
+  scope: Version and CDI listing verified. runtime configure and cdi generate documented only.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Release-candidate toolkit on our unit
+
+Our Thor runs NVIDIA Container Toolkit **1.18.0-rc.4**, a release candidate. GPU passthrough works (see [docker run --gpus all](/commands/docker-run-gpus/)), but if you hit toolkit bugs, check whether a stable release has superseded it before filing issues.

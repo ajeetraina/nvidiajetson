@@ -1,0 +1,46 @@
+---
+title: torch.cuda.is_available() returns False on Jetson Thor
+description: Why PyTorch reports no GPU on a Jetson Thor host (CPU-only pip wheel) and the verified fix of running the NGC PyTorch container with CUDA 13.0.
+error: "torch.cuda.is_available() -> False   (torch.__version__ ends in +cpu, torch.version.cuda is None)"
+affected: [Jetson AGX Thor, JetPack 7.0, Python 3.12, torch 2.9.0+cpu]
+causes:
+  - "pip install torch on aarch64 pulled a CPU-only wheel (version suffix +cpu)."
+  - The JetPack SDK, and so the host CUDA toolkit, isn't installed, so nothing on the host provides CUDA libraries to a CUDA-enabled wheel.
+  - Libraries like Ultralytics install their own torch dependency, which may also be CPU-only.
+diagnostics:
+  - title: Check the torch build on the host
+    code: python3 -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())'
+    evidence: jetson-agx-thor/2026-12-26/host-torch-cuda
+  - title: Confirm the GPU and driver are fine
+    code: nvidia-smi --query-gpu=name,driver_version --format=csv
+    evidence: jetson-agx-thor/2026-12-26/nvidia-smi-query
+solutions:
+  - title: Use the NGC PyTorch container
+    code: docker run --rm -it --gpus all --ipc=host nvcr.io/nvidia/pytorch:25.08-py3
+    detail: The container brings a CUDA 13.0 build of torch, and the host provides the driver. Verified on our Thor.
+    status: hardware-verified
+    evidence: jetson-agx-thor/2026-12-26/torch-cuda-check-script
+  - title: Install a CUDA-enabled aarch64 wheel matching CUDA 13
+    detail: Use a wheel built for CUDA 13 on aarch64 (from PyTorch or NVIDIA), inside a virtual environment, after installing JetPack components. We haven't tested this path on our unit yet.
+    status: not-yet-tested
+prevention:
+  - Run the torch CUDA check snippet at the start of every benchmark or training script.
+  - Use virtual environments or containers. Ubuntu 24.04 blocks system-wide pip installs (PEP 668) for good reason.
+related: [nvcc-command-not-found, cdi-unresolvable-device]
+references:
+  - title: NGC PyTorch container
+    url: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch
+  - title: PyTorch installation
+    url: https://pytorch.org/get-started/locally/
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  cuda: "13.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/host-torch-cuda, jetson-agx-thor/2026-12-26/torch-cuda-check-script]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+This is the most expensive silent failure on Jetson. Everything *runs*, but on the CPU, so benchmarks come out 10 to 100 times slower than they should, and nobody notices until the numbers look odd.

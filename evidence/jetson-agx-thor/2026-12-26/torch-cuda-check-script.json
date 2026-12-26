@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "torch-cuda-check-script",
+  "title": "Run torch_cuda_check.py in NGC PyTorch 25.08",
+  "command": "set -o pipefail; docker run --rm -i nvcr.io/nvidia/pytorch:25.08-py3 python - <<'PY' 2>&1 | grep -E '^(torch|built|available|device|GPU not)'\nimport torch\n\nprint(\"torch      :\", torch.__version__)\nprint(\"built CUDA :\", torch.version.cuda)        # None means a CPU-only wheel\nprint(\"available  :\", torch.cuda.is_available())\nif torch.cuda.is_available():\n    print(\"device     :\", torch.cuda.get_device_name(0))\nelse:\n    raise SystemExit(\"GPU not available: results would be CPU-only\")\nPY",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 2799,
+  "testedAt": "2026-12-26T06:25:39.375Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "torch      : 2.8.0a0+34c6371d24.nv25.08\nbuilt CUDA : 13.0\navailable  : True\ndevice     : NVIDIA Thor\n",
+  "stderr": "",
+  "notes": "Exact contents of the torch_cuda_check.py snippet, fed to python via stdin."
+}

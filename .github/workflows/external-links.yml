@@ -1,0 +1,30 @@
+# Weekly check of external reference links (NVIDIA docs, man pages, etc.).
+# Runs on a schedule rather than on PRs so third-party outages don't block contributors.
+name: External links
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        id: lychee
+        with:
+          args: --no-progress --max-concurrency 4 --accept 200,206,403,429 "content/**/*.mdx" "content/**/*.json"
+          fail: false
+      - name: Open an issue on failures
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: External link report
+          content-filepath: ./lychee/out.md
+          labels: links

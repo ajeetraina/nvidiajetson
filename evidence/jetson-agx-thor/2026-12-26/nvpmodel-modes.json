@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "nvpmodel-modes",
+  "title": "List power modes defined in nvpmodel.conf",
+  "command": "grep -E '^< POWER_MODEL|^< PM_CONFIG' /etc/nvpmodel.conf",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 319,
+  "testedAt": "2026-12-26T06:15:09.499Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "< POWER_MODEL ID=0 NAME=MAXN >\n< POWER_MODEL ID=1 NAME=120W >\n< PM_CONFIG DEFAULT=1 >\n",
+  "stderr": "",
+  "notes": null
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 170
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "python",
+        "bash",
+        "cpp",
+        "cuda",
+        "dockerfile",
+        "yaml",
+        "compose",
+        "ros2"
+      ]
+    },
+    "filename": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "codeFile": {
+      "type": "string"
+    },
+    "dependencies": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "devices": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "run": {
+      "type": "string"
+    },
+    "expected": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+\\/\\d{4}-\\d{2}-\\d{2}\\/[a-z0-9-]+$"
+    },
+    "related": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "hardware-verified",
+            "documentation-verified",
+            "experimental",
+            "not-yet-tested",
+            "deprecated"
+          ]
+        },
+        "device": {
+          "type": "string"
+        },
+        "jetpack": {
+          "type": "string"
+        },
+        "l4t": {
+          "type": "string"
+        },
+        "cuda": {
+          "type": "string"
+        },
+        "tested": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "evidence": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\/\\d{4}-\\d{2}-\\d{2}\\/[a-z0-9-]+$"
+          }
+        },
+        "author": {
+          "default": "collabnix",
+          "type": "string"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ]
+    },
+    "published": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "updated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "language",
+    "filename",
+    "devices",
+    "run",
+    "verification",
+    "published",
+    "updated"
+  ]
+}

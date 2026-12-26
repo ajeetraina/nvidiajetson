@@ -1,0 +1,11 @@
+[
+  { "title": "Jetson Thor Fundamentals", "description": "Identify hardware, software layers, power and GPU access on Jetson AGX Thor.", "level": "Beginner" },
+  { "title": "Jetson for Beginners", "description": "From first boot to your first GPU container on any current Jetson.", "level": "Beginner" },
+  { "title": "Docker on Jetson", "description": "GPU containers, Compose, CDI, image selection and disk hygiene.", "level": "Beginner" },
+  { "title": "Local LLMs on Jetson", "description": "Run, measure and compare local LLM runtimes with reproducible methodology.", "level": "Intermediate" },
+  { "title": "Building AI Agents", "description": "Local agents with tool calling and MCP servers on Jetson.", "level": "Intermediate" },
+  { "title": "Computer Vision", "description": "Detection pipelines, TensorRT export and camera ingestion.", "level": "Intermediate" },
+  { "title": "Robotics with ROS 2", "description": "ROS 2 and Isaac ROS on JetPack 7.", "level": "Advanced" },
+  { "title": "Edge Kubernetes", "description": "K3s with GPU scheduling on Jetson nodes.", "level": "Advanced" },
+  { "title": "GPU Performance Optimization", "description": "Power modes, clocks, profiling and quantization trade-offs.", "level": "Advanced" }
+]

@@ -1,0 +1,39 @@
+---
+title: v4l2-ctl
+description: List and inspect V4L2 cameras on Jetson (USB and CSI) with v4l2-ctl from v4l-utils. Usage reference; not yet tested on our Jetson Thor.
+command: v4l2-ctl
+category: Camera
+syntax: "v4l2-ctl --list-devices | v4l2-ctl -d /dev/videoN --list-formats-ext"
+options:
+  - flag: "--list-devices"
+    description: List video devices grouped by driver.
+  - flag: "-d /dev/videoN --list-formats-ext"
+    description: Show pixel formats, resolutions and frame rates a camera supports.
+examples:
+  - title: Install and list cameras
+    code: |
+      sudo apt install v4l-utils
+      v4l2-ctl --list-devices
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Listing is read-only. Setting controls (--set-ctrl) changes camera configuration until the next reset.
+errors:
+  - error: "Cannot open device /dev/video0"
+    cause: No camera attached, driver not loaded, or the user isn't in the video group.
+    fix: Check ls /dev/video*, dmesg for driver messages, and id -nG for the video group.
+related: [gst-launch]
+references:
+  - title: v4l-utils (LinuxTV)
+    url: https://www.linuxtv.org/wiki/index.php/V4l-utils
+verification:
+  status: not-yet-tested
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  scope: v4l-utils isn't installed and no camera is attached to our Thor (/dev/video* absent).
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Before you debug a camera
+
+Start with `ls /dev/video*`. If nothing appears, the problem is below V4L2 (cable, driver, device tree overlay), and `v4l2-ctl` can't help yet. We'll verify this page once a camera is attached to our reference Thor.

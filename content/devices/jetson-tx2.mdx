@@ -1,0 +1,30 @@
+---
+title: Jetson TX2 series
+description: Jetson TX2, TX2 NX, TX2i and TX1 specifications, end-of-life status and final JetPack 4.6.x support, for maintainers of legacy deployments.
+family: TX
+lifecycle: end-of-life
+order: 8
+specs:
+  - { label: GPU, value: "256-core NVIDIA Pascal GPU (TX2)" }
+  - { label: CPU, value: "Dual-core NVIDIA Denver 2 + quad-core Arm Cortex-A57" }
+  - { label: Memory, value: "8 GB 128-bit LPDDR4, 59.7 GB/s (TX2 8GB)" }
+  - { label: Power modes, value: "7.5 W | 15 W" }
+jetpack: ["4.6.x"]
+maxJetpack: "4.6.x"
+useCases: [Maintenance of existing deployments]
+lifecycleNote: TX1 reached EOL in January 2021 and TX2 4GB/8GB in January 2025. TX2 NX and TX2i are listed through July 2027.
+references:
+  - title: Jetson TX2 developer page
+    url: https://developer.nvidia.com/embedded/jetson-tx2
+  - title: Jetson product lifecycle
+    url: https://developer.nvidia.com/embedded/lifecycle
+verification:
+  status: documentation-verified
+  scope: Specifications from NVIDIA's developer page. Not on hand.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## For maintainers only
+
+All TX-series modules top out at **JetPack 4.6.x**. Pin container images and apt sources to L4T r32, keep an offline mirror of the packages you depend on, and plan migration to Orin.

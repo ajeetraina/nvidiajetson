@@ -1,0 +1,36 @@
+---
+title: lsblk
+description: List Jetson block devices and partitions (NVMe, eMMC, SD, USB) with lsblk. Real Jetson AGX Thor partition layout with 15 NVMe partitions.
+command: lsblk
+category: Storage
+syntax: "lsblk [-e7] [-o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT]"
+options:
+  - flag: "-e7"
+    description: Exclude loop devices (major number 7), such as snaps.
+  - flag: "-o <cols>"
+    description: Choose output columns.
+examples:
+  - title: Block devices without loop devices
+    code: lsblk -e7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT
+    evidence: jetson-agx-thor/2026-12-26/lsblk
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only. Never format or repartition the small unlabelled partitions; they hold bootloader, firmware and recovery images.
+related: [df, docker-system-df]
+references:
+  - title: lsblk(8) manual page
+    url: https://man7.org/linux/man-pages/man8/lsblk.8.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/lsblk]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## The many small partitions are normal
+
+Our Thor boots from a 1 TB NVMe holding **15 partitions**. Only `p1` (ext4 root) and `p10` (`/boot/efi`) are mounted. The rest are 512 KB to 480 MB partitions containing boot firmware, redundant (A/B) bootloader slots and recovery images. Leave them alone. Damaging them can leave the board unbootable until you reflash it.

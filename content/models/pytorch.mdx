@@ -1,0 +1,55 @@
+---
+title: PyTorch
+description: "Does PyTorch run on Jetson Thor with GPU? Verified CUDA results for the NGC PyTorch 25.08 container, and why the host pip wheel is CPU-only."
+kind: Framework
+frameworks: [PyTorch, CUDA]
+license: BSD-3-Clause (PyTorch); NGC container under the NVIDIA Deep Learning Container License
+results:
+  - device: Jetson AGX Thor
+    jetpack: "7.0"
+    configuration: nvcr.io/nvidia/pytorch:25.08-py3 (torch 2.8.0a0 nv25.08, CUDA 13.0)
+    status: hardware-verified
+    outcome: works
+    evidence: jetson-agx-thor/2026-12-26/pytorch-container-cuda
+    note: torch.cuda.is_available() is True and the device name is "NVIDIA Thor".
+  - device: Jetson AGX Thor
+    jetpack: "7.0"
+    configuration: Host pip wheel torch 2.9.0+cpu (Python 3.12)
+    status: hardware-verified
+    outcome: fails
+    evidence: jetson-agx-thor/2026-12-26/host-torch-cuda
+    note: CPU-only build, so torch.cuda.is_available() is False. Not a GPU configuration.
+references:
+  - title: NGC PyTorch container
+    url: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch
+  - title: PyTorch installation
+    url: https://pytorch.org/get-started/locally/
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  cuda: "13.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/pytorch-container-cuda, jetson-agx-thor/2026-12-26/host-torch-cuda]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Short answer
+
+**Yes, in the NGC container.** On our Jetson AGX Thor (JetPack 7.0) the NGC PyTorch 25.08 image sees the GPU:
+
+<Evidence id="jetson-agx-thor/2026-12-26/pytorch-container-cuda" />
+
+**No, with the default pip wheel on the host.** `pip install torch` on our unit produced `2.9.0+cpu`, a CPU-only build:
+
+<Evidence id="jetson-agx-thor/2026-12-26/host-torch-cuda" />
+
+## Which should you use?
+
+| Need | Use |
+|---|---|
+| GPU training or inference today | NGC PyTorch container (verified) |
+| Host-native install | A CUDA-enabled aarch64 wheel matching CUDA 13. Not yet tested by us |
+
+Libraries that depend on torch, such as Ultralytics YOLO, inherit this. If torch is the CPU build they silently run on the CPU. Always check `torch.cuda.is_available()` before benchmarking. See the [troubleshooting guide](/troubleshooting/torch-cuda-not-available-on-host/).

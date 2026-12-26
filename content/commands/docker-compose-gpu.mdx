@@ -1,0 +1,53 @@
+---
+title: docker compose GPU reservation
+description: Request the Jetson GPU from Docker Compose using deploy.resources.reservations.devices. Real Jetson AGX Thor run with Compose v2.40.
+command: docker compose up
+category: Docker
+syntax: "docker compose [-f compose.yaml] up"
+examples:
+  - title: compose.yaml with a GPU reservation
+    code: |
+      services:
+        smi:
+          image: nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04
+          command: nvidia-smi -L
+          deploy:
+            resources:
+              reservations:
+                devices:
+                  - driver: nvidia
+                    count: all
+                    capabilities: [gpu]
+  - title: Run it
+    code: docker compose up --abort-on-container-exit && docker compose down
+    evidence: jetson-agx-thor/2026-12-26/compose-gpu
+    note: Our runner pipes the same file to docker compose -f - under a throwaway project name.
+  - title: Check your Compose version
+    code: docker compose version
+    evidence: jetson-agx-thor/2026-12-26/docker-compose-version
+devices: [Jetson AGX Thor]
+jetpack: ["7.x"]
+safety: Creates a temporary network and container. Run docker compose down afterwards.
+errors:
+  - error: "services.deploy.resources.reservations.devices: Additional property ... is not allowed"
+    cause: Very old docker-compose v1, or a YAML indentation error.
+    fix: Use the docker compose v2 plugin and check indentation.
+related: [docker-run-gpus, docker-info, nvidia-ctk]
+references:
+  - title: Docker Compose GPU support
+    url: https://docs.docker.com/compose/how-tos/gpu-support/
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  cuda: "13.0"
+  evidence: [jetson-agx-thor/2026-12-26/compose-gpu, jetson-agx-thor/2026-12-26/docker-compose-version]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Why declare the GPU explicitly
+
+On our Thor the NVIDIA runtime is Docker's default, so the GPU would appear even without the `deploy` block. Declare it anyway: the same compose file then works on hosts where `nvidia` isn't the default runtime, and readers can see the dependency.

@@ -1,0 +1,48 @@
+---
+title: gst-launch-1.0
+description: Build and test GStreamer multimedia pipelines on Jetson with gst-launch-1.0. Version check verified on Jetson Thor; pipeline examples marked untested.
+command: gst-launch-1.0
+category: Multimedia
+syntax: "gst-launch-1.0 [-v] <element> ! <element> ! ..."
+options:
+  - flag: "--version"
+    description: Print the GStreamer version.
+  - flag: "-v"
+    description: Verbose output, including negotiated caps.
+  - flag: "-e"
+    description: Send end-of-stream on Ctrl+C so files are finalised properly.
+examples:
+  - title: GStreamer version
+    code: gst-launch-1.0 --version
+    evidence: jetson-agx-thor/2026-12-26/gst-version
+  - title: Synthetic test pipeline (no camera needed)
+    code: gst-launch-1.0 videotestsrc num-buffers=100 ! fakesink
+    note: Generic GStreamer pipeline. Not yet executed by our runner.
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Pipelines that write files (filesink) can fill the disk quickly with raw video.
+errors:
+  - error: "WARNING: erroneous pipeline: no element \"nvv4l2decoder\""
+    cause: NVIDIA's accelerated GStreamer plugins aren't installed or the registry cache is stale.
+    fix: Check that nvidia-l4t-gstreamer is installed and run gst-inspect-1.0 | grep nv to see the available NVIDIA elements.
+related: [v4l2-ctl]
+references:
+  - title: gst-launch-1.0 documentation
+    url: https://gstreamer.freedesktop.org/documentation/tools/gst-launch.html
+  - title: Jetson Linux Developer Guide r38.2 (Multimedia)
+    url: https://docs.nvidia.com/jetson/archives/r38.2/DeveloperGuide/index.html
+verification:
+  status: documentation-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/gst-version]
+  scope: Only --version is verified. nvidia-l4t-gstreamer 38.2.0 is installed. Pipelines are not yet tested.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Accelerated elements
+
+Jetson's hardware video encode and decode go through NVIDIA GStreamer elements (the `nvv4l2*` family) shipped in `nvidia-l4t-gstreamer`. On our Thor this package is installed at **38.2.0**. We'll publish verified encode and decode pipelines in a dedicated tutorial.

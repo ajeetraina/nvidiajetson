@@ -1,0 +1,48 @@
+---
+title: docker info
+description: Confirm Docker on Jetson is configured with the NVIDIA runtime, and check storage driver and cgroup version. Real Jetson AGX Thor output and daemon.json.
+command: docker info
+category: Docker
+syntax: "docker info [--format '<go-template>']"
+examples:
+  - title: Runtime-related fields
+    code: docker info 2>/dev/null | grep -E 'Server Version|Storage Driver|Cgroup Version|Runtimes|Default Runtime'
+    evidence: jetson-agx-thor/2026-12-26/docker-info-runtime
+  - title: The daemon configuration that sets the default runtime
+    code: cat /etc/docker/daemon.json
+    evidence: jetson-agx-thor/2026-12-26/docker-daemon-json
+  - title: Client and server versions
+    code: docker version
+    evidence: jetson-agx-thor/2026-12-26/docker-version
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier]
+jetpack: ["5.x", "6.x", "7.x"]
+safety: Read-only. Requires membership of the docker group or sudo.
+errors:
+  - error: "permission denied while trying to connect to the Docker daemon socket"
+    cause: Your user isn't in the docker group.
+    fix: "sudo usermod -aG docker $USER, then log out and back in."
+  - error: "Runtimes list lacks nvidia"
+    cause: NVIDIA Container Toolkit isn't installed or isn't registered with Docker.
+    fix: Install nvidia-container-toolkit, then run sudo nvidia-ctk runtime configure --runtime=docker and restart Docker.
+related: [docker-run-gpus, nvidia-ctk, docker-compose-gpu, docker-system-df]
+references:
+  - title: NVIDIA Container Toolkit install guide
+    url: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
+  - title: docker info reference
+    url: https://docs.docker.com/reference/cli/docker/system/info/
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/docker-info-runtime, jetson-agx-thor/2026-12-26/docker-daemon-json, jetson-agx-thor/2026-12-26/docker-version]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## What to look for
+
+On our Thor, `Default Runtime: nvidia` is set via `/etc/docker/daemon.json`. Every container gets GPU access through the NVIDIA runtime **without** `--gpus` or `--runtime nvidia`. Convenient, but implicit: tutorials written on this setup may silently omit GPU flags that other machines need. Our tutorials always include the flag explicitly; see [GPU in Docker](/commands/docker-run-gpus/).
+
+Versions captured: Docker Engine **28.5.1**, containerd **1.7.28**, runc **1.3.0**, cgroup v2.

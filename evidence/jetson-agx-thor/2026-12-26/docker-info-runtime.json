@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "docker-info-runtime",
+  "title": "Show Docker runtimes",
+  "command": "docker info 2>/dev/null | grep -E 'Server Version|Storage Driver|Cgroup Version|Runtimes|Default Runtime'",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 330,
+  "testedAt": "2026-12-26T06:15:14.529Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": " Server Version: 28.5.1\n Storage Driver: overlay2\n Cgroup Version: 2\n Runtimes: runc io.containerd.runc.v2 nvidia\n Default Runtime: nvidia\n",
+  "stderr": "",
+  "notes": null
+}

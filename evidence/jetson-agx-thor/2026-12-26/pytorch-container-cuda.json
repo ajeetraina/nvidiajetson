@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "pytorch-container-cuda",
+  "title": "PyTorch CUDA inside NGC PyTorch 25.08",
+  "command": "set -o pipefail; docker run --rm nvcr.io/nvidia/pytorch:25.08-py3 python -c 'import torch; print(\"RESULT\", torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.get_device_name(0))' 2>&1 | grep '^RESULT'",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 2674,
+  "testedAt": "2026-12-26T06:15:53.132Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "RESULT 2.8.0a0+34c6371d24.nv25.08 13.0 True NVIDIA Thor\n",
+  "stderr": "",
+  "notes": "Banner lines are filtered; grep fails (non-zero) if the RESULT line is missing."
+}

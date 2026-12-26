@@ -1,0 +1,41 @@
+---
+title: ip link
+description: List Jetson network interfaces (Ethernet, Wi-Fi, CAN, USB device mode, Docker bridges) with ip -br link. Real Jetson AGX Thor interface list.
+command: ip -br link
+category: Networking
+syntax: "ip [-br] link [show <dev>]"
+options:
+  - flag: "-br"
+    description: Brief one-line-per-interface output.
+examples:
+  - title: Brief interface list (veth and bridge entries filtered)
+    code: "ip -br link | awk '$1 !~ /^(veth|br-)/ {print $1, $2}'"
+    evidence: jetson-agx-thor/2026-12-26/ip-link
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only. ip -br addr would also print IP and MAC addresses; redact them before sharing output.
+related: [docker-info]
+references:
+  - title: ip-link(8) manual page
+    url: https://man7.org/linux/man-pages/man8/ip-link.8.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/ip-link]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Interfaces on the AGX Thor Developer Kit
+
+| Interface | What it is |
+|---|---|
+| `mgbe0_0` … `mgbe3_0` | Multi-gigabit Ethernet controllers |
+| `enP2p1s0` | PCIe-attached Ethernet |
+| `wlP1p1s0` | Wi-Fi |
+| `can0` … `can3` | CAN bus controllers for robotics and vehicles (down until configured) |
+| `usb0`, `usb1`, `l4tbr0` | USB device-mode networking (headless setup over USB) |
+| `docker0` | Docker's default bridge |

@@ -1,0 +1,77 @@
+---
+title: tegrastats
+description: Stream live RAM, CPU, temperature and power-rail readings on NVIDIA Jetson. Real Jetson AGX Thor output, field-by-field explanation and logging tips.
+command: tegrastats
+category: Power management
+syntax: "tegrastats [--interval <ms>] [--logfile <file>] [--start | --stop] [--verbose]"
+options:
+  - flag: "--interval <ms>"
+    description: Sampling period in milliseconds. Default is 1000.
+  - flag: "--logfile <file>"
+    description: Write samples to a file instead of stdout. Combine with --start to run in the background.
+  - flag: "--start / --stop"
+    description: Start tegrastats as a background daemon, or stop a running instance.
+  - flag: "--verbose"
+    description: Print additional fields where the platform exposes them.
+examples:
+  - title: Sample for three seconds at 1 s intervals
+    code: timeout 3 tegrastats --interval 1000
+    evidence: jetson-agx-thor/2026-12-26/tegrastats
+  - title: Log to a file in the background, then stop
+    code: |
+      tegrastats --interval 500 --logfile ~/tegrastats.log --start
+      # ... run your workload ...
+      tegrastats --stop
+    note: Documented usage; not yet executed by our runner.
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only. Safe to run at any time. Background logging with --start writes to disk until stopped, so remember to run --stop.
+errors:
+  - error: "tegrastats: command not found"
+    cause: The nvidia-l4t-tools package is missing or /usr/bin is not on PATH (common in minimal containers).
+    fix: Run tegrastats on the host, not inside a container, or install the L4T tools package that matches your Jetson Linux release.
+  - error: Some rails or temperatures show as missing
+    cause: Field names and available rails differ between Jetson modules and Jetson Linux releases.
+    fix: Compare against the sample output for your device; don't hard-code field positions in parsers.
+related: [nvidia-smi, nvpmodel, jetson-clocks, thermal-zones, jtop]
+references:
+  - title: Jetson Linux Developer Guide r38.2
+    url: https://docs.nvidia.com/jetson/archives/r38.2/DeveloperGuide/index.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  cuda: "13.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/tegrastats]
+  scope: Streaming to stdout verified. --logfile/--start/--stop documented only.
+published: "2026-12-26"
+updated: "2026-12-26"
+featured: true
+---
+
+## What tegrastats does
+
+`tegrastats` is the built-in Jetson telemetry tool. Each line it prints is one snapshot of memory, per-core CPU load and frequency, thermal sensors and power rails. Because it reads on-chip power monitors directly, it is the quickest way to see **how many watts a workload actually draws** on a Jetson.
+
+## Reading the Jetson Thor output
+
+On our Jetson AGX Thor (JetPack 7.0, L4T R38.2.0) each line contains:
+
+| Field | Meaning |
+|---|---|
+| `RAM 4305/125772MB` | Used / total unified memory. CPU and GPU share this pool. |
+| `(lfb 2x4MB)` | Largest free block: a fragmentation hint for large contiguous allocations. |
+| `CPU [0%@972,…]` | Load and current frequency (MHz) for each of the 14 cores. |
+| `cpu@40.8C tj@43.0C gpu@42.7C …` | Thermal zones. `tj` is the junction (hottest point) temperature. |
+| `VDD_GPU 8279mW/8279mW` | GPU rail: *current / running average* power. |
+| `VDD_CPU_SOC_MSS` | CPU, SoC and memory subsystem rail. |
+| `VIN` | Total module input power. |
+
+**Thor difference:** the `GR3D_FREQ` GPU-load field familiar from Orin output did **not** appear in our Thor R38.2.0 samples. Use [`nvidia-smi`](/commands/nvidia-smi/) for GPU utilization on Thor, and keep tegrastats for power and thermals.
+
+## Tips
+
+- Run tegrastats in a second terminal while benchmarking, and quote the **average** rail value, not a single sample.
+- For scripts, prefer `--logfile` plus a timestamped filename over parsing interactive output.

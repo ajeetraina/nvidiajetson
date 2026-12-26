@@ -1,0 +1,64 @@
+---
+title: Jetson AGX Thor
+description: Jetson AGX Thor developer guide with verified specs, JetPack 7 support, and a hardware inventory from our physical AGX Thor Developer Kit.
+family: Thor
+lifecycle: current
+order: 1
+onHand: true
+specs:
+  - { label: AI performance, value: "2070 TFLOPS (FP4, sparse)" }
+  - { label: GPU, value: "2560-core NVIDIA Blackwell GPU, fifth-gen Tensor Cores, MIG (10 TPCs)" }
+  - { label: CPU, value: "14-core Arm Neoverse-V3AE, up to 2.6 GHz" }
+  - { label: Memory, value: "128 GB 256-bit LPDDR5X, 273 GB/s" }
+  - { label: Power, value: "40 W – 130 W" }
+  - { label: Module, value: "Jetson T5000 (developer kit)" }
+jetpack: ["7.0", "7.1", "7.2.x"]
+maxJetpack: "7.2.2"
+useCases: [Humanoid robotics, Multi-model physical AI, Local LLMs and VLMs, Multi-camera perception]
+lifecycleNote: NVIDIA lists Jetson T5000 availability through August 2035.
+references:
+  - title: Jetson Thor product page
+    url: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/
+  - title: JetPack 7.0 archive
+    url: https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.0
+  - title: Jetson product lifecycle
+    url: https://developer.nvidia.com/embedded/lifecycle
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/device-model, jetson-agx-thor/2026-12-26/lscpu, jetson-agx-thor/2026-12-26/free, jetson-agx-thor/2026-12-26/nvidia-smi]
+  scope: Model, CPU cores, memory and GPU identity confirmed on our unit. Performance figures are NVIDIA's published specifications.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Our reference unit
+
+This is the device behind every **Hardware Verified** badge on this site. Here is its state at last inventory:
+
+| | |
+|---|---|
+| Jetson Linux | R38.2.0 (JetPack 7.0 base) |
+| OS / kernel | Ubuntu 24.04.3 LTS / 6.8.12-tegra |
+| GPU driver | 580.00 (CUDA 13.0 driver API) |
+| Docker | 28.5.1, Compose v2.40.2, NVIDIA Container Toolkit 1.18.0-rc.4 |
+| Power mode | 120W (default). MAXN available |
+| JetPack SDK | `nvidia-jetpack` **not installed**. CUDA, cuDNN and TensorRT run in containers |
+
+Newer releases exist (JetPack 7.1 and 7.2.x). Until we upgrade, our results apply to **JetPack 7.0**.
+
+## What's different from Orin
+
+- **Ubuntu 24.04 and kernel 6.8.** Python 3.12 by default, and PEP 668 blocks system-wide `pip install`.
+- **Unified SBSA CUDA stack.** Standard arm64 `nvcr.io/nvidia/cuda` images run as-is; L4T r36 images built for Orin don't.
+- **`nvidia-smi` works**, but memory, temperature and power show N/A. See [nvidia-smi](/commands/nvidia-smi/).
+- **Two power modes**: MAXN and 120W. See [nvpmodel](/commands/nvpmodel/).
+
+## Start here
+
+1. [Inspect your Jetson Thor](/labs/inspect-your-jetson-thor/), a hands-on lab built from verified commands.
+2. [Run GPU containers](/commands/docker-run-gpus/).
+3. [Why torch.cuda.is_available() is False on the host](/troubleshooting/torch-cuda-not-available-on-host/).

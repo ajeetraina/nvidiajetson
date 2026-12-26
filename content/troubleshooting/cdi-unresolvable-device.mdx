@@ -1,0 +1,41 @@
+---
+title: "CDI device injection failed: unresolvable CDI devices nvidia.com/gpu=all"
+description: Fix the Docker CDI error "unresolvable CDI devices nvidia.com/gpu=all" on Jetson by using --gpus all or generating a CDI spec with nvidia-ctk.
+error: "docker: Error response from daemon: CDI device injection failed: unresolvable CDI devices nvidia.com/gpu=all"
+affected: [Jetson AGX Thor, NVIDIA Container Toolkit 1.18.0-rc.4, Docker 28.5.1]
+causes:
+  - No CDI specification exists in /etc/cdi or /var/run/cdi, so Docker can't resolve the device name.
+diagnostics:
+  - title: Reproduce
+    code: docker run --rm --device nvidia.com/gpu=all ubuntu:22.04 true
+    evidence: jetson-agx-thor/2026-12-26/docker-cdi-device
+  - title: List CDI devices
+    code: nvidia-ctk cdi list
+    evidence: jetson-agx-thor/2026-12-26/nvidia-ctk-cdi-list
+solutions:
+  - title: Use --gpus all instead
+    code: docker run --rm --gpus all nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvidia-smi -L
+    detail: Uses the NVIDIA runtime hook rather than CDI. Verified on our Thor.
+    status: hardware-verified
+    evidence: jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag
+  - title: Generate a CDI spec
+    code: sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+    detail: After generating, nvidia-ctk cdi list should show devices. Regenerate after driver or JetPack upgrades. Not yet run on our unit.
+    status: documentation-verified
+prevention:
+  - Pick one GPU request style per project and document it. Tools like Podman and Kubernetes device plugins increasingly default to CDI.
+related: [torch-cuda-not-available-on-host]
+references:
+  - title: NVIDIA Container Toolkit, CDI support
+    url: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/docker-cdi-device, jetson-agx-thor/2026-12-26/nvidia-ctk-cdi-list, jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+A fresh JetPack 7.0 install on our Thor had no CDI spec, so any tool that requests GPUs by CDI name fails out of the box.

@@ -1,0 +1,25 @@
+---
+title: Jetson health check script
+description: A read-only Bash script that prints model, Jetson Linux release, JetPack state, power mode, GPU, memory, disk and temperatures in one screen.
+language: bash
+filename: jetson-health-check.sh
+codeFile: jetson-health-check.sh
+dependencies: [bash, coreutils, nvpmodel, "nvidia-smi (Thor; prints 'unavailable' elsewhere)"]
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano]
+run: |
+  chmod +x jetson-health-check.sh
+  ./jetson-health-check.sh
+evidence: jetson-agx-thor/2026-12-26/health-check-script
+related: [tegrastats, nvpmodel, thermal-zones, nv-tegra-release]
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/health-check-script]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+Paste the output into bug reports and forum posts. It answers the first five questions anyone will ask, and it contains no IP addresses or hostnames.

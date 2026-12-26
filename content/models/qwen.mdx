@@ -1,0 +1,21 @@
+---
+title: Qwen
+description: "Qwen open-weight LLMs on Jetson: planned test sizes and runtimes for Jetson AGX Thor. Compatibility pending hardware validation."
+kind: Model family
+frameworks: [Ollama, llama.cpp, vLLM]
+license: "Apache-2.0 for most open-weight sizes (check each model card)"
+sizes: [0.6B, 4B, 8B, 32B]
+quantizations: [Q4_K_M, Q8_0, FP16]
+results:
+  - device: Jetson AGX Thor
+    jetpack: "7.0"
+    configuration: Not yet run
+    status: not-yet-tested
+references:
+  - title: "Qwen on Hugging Face"
+    url: https://huggingface.co/Qwen
+verification:
+  status: not-yet-tested
+published: "2026-12-26"
+updated: "2026-12-26"
+---
