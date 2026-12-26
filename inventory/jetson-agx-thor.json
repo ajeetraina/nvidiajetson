@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "device_id": "jetson-agx-thor-devkit",
+  "captured_at": "2026-12-26",
+  "capture_method": "read-only SSH discovery (evidence/raw, not committed)",
+  "sanitized": true,
+  "redacted_fields": ["hostname", "username", "ip_addresses", "mac_addresses", "serial_numbers", "private_container_image_names"],
+  "hardware": {
+    "model": "NVIDIA Jetson AGX Thor Developer Kit",
+    "device_tree_compatible": ["nvidia,p4071-0000+p3834-0008", "nvidia,p3834-0008", "nvidia,tegra264"],
+    "soc": "tegra264",
+    "cpu": { "architecture": "aarch64", "vendor": "ARM", "cores": 14, "threads_per_core": 1, "clusters": 1, "max_mhz": 2601, "l2_cache": "14 MiB (1 MiB per core)", "notable_flags": ["sve", "sve2", "bf16", "i8mm", "sha3", "sm4"] },
+    "gpu": { "name": "NVIDIA Thor", "driver_version": "580.00", "driver_cuda_api": "13.0", "nvidia_smi_supported": true, "memory_reporting": "Not Supported (unified memory)" },
+    "memory": { "total_kb": 128790776, "total_human": "122 GiB usable (128 GB LPDDR5X unified)", "swap": "none configured" },
+    "storage": { "boot_device": "NVMe", "nvme_capacity": "953.9 GB", "root_fs": "ext4", "root_size": "937G", "root_used_pct_at_capture": 24 },
+    "networking_interfaces": ["4x CAN (can0-3)", "4x MGBE (mgbe0_0-mgbe3_0)", "1x PCIe Ethernet", "1x Wi-Fi (active)", "USB device-mode (usb0/usb1)"],
+    "camera_devices": "none detected (/dev/video* absent)"
+  },
+  "software": {
+    "os": "Ubuntu 24.04.3 LTS (noble)",
+    "kernel": "6.8.12-tegra (OOT variant)",
+    "jetson_linux": "R38.2.0 (GCID 41844464, built 2025-08-22)",
+    "jetpack": { "base_release": "7.0", "nvidia_jetpack_metapackage": "not installed (candidate 7.0-b128 available)" },
+    "l4t_packages": { "nvidia-l4t-core": "38.2.0-20250821174705", "nvidia-l4t-cuda": "38.2.0", "nvidia-l4t-multimedia": "38.2.0", "nvidia-l4t-gstreamer": "38.2.0", "nvidia-l4t-nvpmodel": "38.2.0", "nvidia-l4t-jetson-io": "38.2.0" },
+    "cuda": { "host_toolkit": "not installed (/usr/local/cuda absent, no nvcc)", "host_driver_lib": "libcuda.so.1.1 present", "in_container_nvcc": "13.0.48 (nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04)" },
+    "cudnn": "not installed on host",
+    "tensorrt": "not installed on host",
+    "python": { "version": "3.12.3", "packages": { "torch": "2.9.0+cpu (CUDA NOT available)", "torchvision": "0.24.0", "torchaudio": "2.9.0", "numpy": "1.26.4", "opencv-python": "4.12.0.88", "opencv-python-headless": "4.10.0.84", "ultralytics": "8.3.223", "Jetson.GPIO": "2.1.10" } }
+  },
+  "containers": {
+    "docker_engine": "28.5.1 (API 1.51)",
+    "containerd": "1.7.28",
+    "runc": "1.3.0",
+    "docker_compose": "v2.40.2",
+    "storage_driver": "overlay2",
+    "default_runtime": "nvidia",
+    "nvidia_container_toolkit": "1.18.0-rc.4 (release candidate)",
+    "nvidia_runtime_mode": "auto",
+    "cdi_specs": "none generated (/etc/cdi and /var/run/cdi absent)",
+    "gpu_in_container_test": "PASS - nvidia-smi reports 'NVIDIA Thor, 580.00' inside CUDA 13.0 container",
+    "public_images_present": ["nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04", "nvcr.io/nvidia/pytorch:25.08-py3", "docker/model-runner:latest-cuda", "docker/model-runner:latest", "ubuntu:22.04", "ghcr.io/remsky/kokoro-fastapi-cpu:latest", "ngrok/ngrok:latest"],
+    "dangling_images": 17
+  },
+  "power_and_thermal": {
+    "nvpmodel_current": "120W (ID 1, default)",
+    "nvpmodel_modes": [{ "id": 0, "name": "MAXN" }, { "id": 1, "name": "120W" }],
+    "idle_sample": { "VDD_GPU_mW": 8279, "VDD_CPU_SOC_MSS_mW": 7096, "VIN_mW": 27820, "gpu_temp_C": 42.7, "tj_temp_C": 43.0 },
+    "thermal_zones": ["tj-thermal", "gpu-thermal", "cpu-thermal", "soc012-thermal", "soc345-thermal"],
+    "tools": { "tegrastats": true, "nvpmodel": true, "jetson_clocks": "present (needs sudo)", "jtop": false }
+  },
+  "not_installed": ["jtop", "ollama", "k3s", "kubectl", "ros2", "v4l2-ctl", "cuda-toolkit (host)", "cudnn (host)", "tensorrt (host)"],
+  "access_notes": "Discovery user is in docker, video, render, gpio, i2c groups; sudo requires a password (not used)."
+}
