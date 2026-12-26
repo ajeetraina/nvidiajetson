@@ -1,0 +1,36 @@
+---
+title: df
+description: Check free disk space on Jetson NVMe or eMMC root filesystems with df -h before pulling large containers or models. Real Jetson AGX Thor output.
+command: df
+category: Storage
+syntax: "df [-h] [path]"
+examples:
+  - title: Root filesystem usage
+    code: df -h /
+    evidence: jetson-agx-thor/2026-12-26/df
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only.
+related: [lsblk, docker-system-df, free]
+references:
+  - title: df(1) manual page
+    url: https://man7.org/linux/man-pages/man1/df.1.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/df]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Check before you pull
+
+AI containers are big: the NGC PyTorch image on our Thor is **21.9 GB**, and model weights add more. Our experiment runner refuses to start container experiments when less than 20 GB is free. A good habit for your own scripts:
+
+```bash
+avail=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
+[ "$avail" -ge 30 ] || { echo "Only ${avail}G free"; exit 1; }
+```

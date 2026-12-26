@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "compose-gpu",
+  "title": "GPU reservation in Docker Compose",
+  "command": "printf 'services:\\n  smi:\\n    image: nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04\\n    command: nvidia-smi -L\\n    deploy:\\n      resources:\\n        reservations:\\n          devices:\\n            - driver: nvidia\\n              count: all\\n              capabilities: [gpu]\\n' | docker compose --ansi never -p nvhub-gpu-test -f - up --abort-on-container-exit --no-color 2>&1 | grep -v -E 'Network|Container|Attaching' ; rc=${PIPESTATUS[1]}; docker compose -p nvhub-gpu-test down >/dev/null 2>&1; exit $rc",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 1868,
+  "testedAt": "2026-12-26T06:16:06.239Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "smi-1  | \nsmi-1  | ==========\nsmi-1  | == CUDA ==\nsmi-1  | ==========\nsmi-1  | \nsmi-1  | CUDA Version 13.0.0\nsmi-1  | \nsmi-1  | \nsmi-1  | By pulling and using the container, you accept the terms and conditions of this license:\nsmi-1  | https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license\nsmi-1  | \nsmi-1  | A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.\nsmi-1  | \nsmi-1  | GPU 0: NVIDIA Thor (UUID: GPU-<uuid>)\nsmi-1 exited with code 0\nAborting on container exit...\n",
+  "stderr": "",
+  "notes": null
+}

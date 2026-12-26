@@ -1,0 +1,37 @@
+---
+title: Docker Compose service with Jetson GPU
+description: A minimal compose.yaml that reserves the NVIDIA GPU for a service using the Compose deploy.resources syntax. Tested on Jetson Thor.
+language: compose
+filename: compose.yaml
+code: |
+  services:
+    smi:
+      image: nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04
+      command: nvidia-smi -L
+      deploy:
+        resources:
+          reservations:
+            devices:
+              - driver: nvidia
+                count: all
+                capabilities: [gpu]
+dependencies: [Docker Compose v2, NVIDIA Container Toolkit]
+devices: [Jetson AGX Thor]
+run: |
+  docker compose up --abort-on-container-exit
+  docker compose down
+expected: "smi-1  | GPU 0: NVIDIA Thor (UUID: GPU-...)"
+evidence: jetson-agx-thor/2026-12-26/compose-gpu
+related: [docker-compose-gpu, docker-run-gpus]
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  cuda: "13.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/compose-gpu]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+Swap `image` and `command` for your own service and keep the `deploy` block.

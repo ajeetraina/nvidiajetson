@@ -1,0 +1,49 @@
+---
+title: jetson_clocks
+description: Lock Jetson CPU, GPU and EMC clocks to the maximum for the current power mode, and show, store or restore clock settings. Usage and safety notes.
+command: jetson_clocks
+category: Power management
+syntax: "sudo jetson_clocks [--show] [--store [file]] [--restore [file]] [--fan]"
+requiresSudo: true
+options:
+  - flag: "--show"
+    description: Print current CPU, GPU and EMC clock settings.
+  - flag: "--store [file]"
+    description: Save current clock settings so they can be restored later.
+  - flag: "--restore [file]"
+    description: Restore settings saved with --store.
+  - flag: "--fan"
+    description: Set the fan to maximum speed (where a controllable fan is present).
+examples:
+  - title: Save current clocks, lock to maximum, then restore
+    code: |
+      sudo jetson_clocks --store
+      sudo jetson_clocks
+      # ... benchmark ...
+      sudo jetson_clocks --restore
+    note: Documented usage. Requires sudo, so it is not run by our automated runner.
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Raises clocks to the maximum allowed by the active nvpmodel mode, which increases power draw and heat. Use --store first so you can return to dynamic scaling. Settings don't persist across reboots.
+errors:
+  - error: "jetson_clocks: must be run as root"
+    cause: The script writes to sysfs clock controls.
+    fix: Prefix the command with sudo.
+related: [nvpmodel, tegrastats, thermal-zones]
+references:
+  - title: Jetson Linux Developer Guide r38.2 (Platform Power and Performance)
+    url: https://docs.nvidia.com/jetson/archives/r38.2/DeveloperGuide/index.html
+verification:
+  status: documentation-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  scope: The binary is present at /usr/bin/jetson_clocks on our Thor; running it needs sudo and has not been executed.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## When to use jetson_clocks
+
+Dynamic frequency scaling makes short benchmarks noisy, because clocks ramp up during the run. `jetson_clocks` pins clocks at the ceiling of the **current** power mode, so results become repeatable. It does not raise the ceiling itself; that's what [`nvpmodel`](/commands/nvpmodel/) controls.
+
+For publishable benchmarks, record both the nvpmodel mode and whether jetson_clocks was active.

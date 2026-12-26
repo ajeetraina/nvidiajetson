@@ -1,0 +1,272 @@
+{
+  "device": "jetson-agx-thor",
+  "description": "Read-only and ephemeral (--rm, already-present images only) experiments. No installs, no downloads, no sudo.",
+  "experiments": [
+    {
+      "id": "device-model",
+      "title": "Read the device model",
+      "command": "tr -d '\\0' </proc/device-tree/model; echo",
+      "readOnly": true
+    },
+    {
+      "id": "l4t-version",
+      "title": "Show Jetson Linux (L4T) release",
+      "command": "cat /etc/nv_tegra_release",
+      "readOnly": true
+    },
+    {
+      "id": "jetpack-version",
+      "title": "Check JetPack meta-package and L4T core version",
+      "command": "apt-cache policy nvidia-jetpack | head -3; dpkg-query -W nvidia-l4t-core",
+      "readOnly": true
+    },
+    {
+      "id": "os-release",
+      "title": "Show Ubuntu release",
+      "command": "cat /etc/os-release | head -4",
+      "readOnly": true
+    },
+    {
+      "id": "uname",
+      "title": "Show kernel version",
+      "command": "uname -srmo",
+      "readOnly": true
+    },
+    {
+      "id": "lscpu",
+      "title": "Show CPU topology",
+      "command": "lscpu | grep -vE '^Vulnerability|^Flags'",
+      "readOnly": true
+    },
+    {
+      "id": "free",
+      "title": "Show memory usage",
+      "command": "free -h",
+      "readOnly": true
+    },
+    {
+      "id": "meminfo",
+      "title": "Read key /proc/meminfo fields",
+      "command": "grep -E 'MemTotal|MemAvailable|SwapTotal|CmaTotal' /proc/meminfo",
+      "readOnly": true
+    },
+    {
+      "id": "df",
+      "title": "Show root filesystem usage",
+      "command": "df -h /",
+      "readOnly": true
+    },
+    {
+      "id": "lsblk",
+      "title": "List block devices",
+      "command": "lsblk -e7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT",
+      "readOnly": true
+    },
+    {
+      "id": "nvidia-smi",
+      "title": "Show GPU status",
+      "command": "nvidia-smi",
+      "readOnly": true
+    },
+    {
+      "id": "nvidia-smi-query",
+      "title": "Query GPU fields as CSV",
+      "command": "nvidia-smi --query-gpu=name,driver_version,compute_mode --format=csv",
+      "readOnly": true
+    },
+    {
+      "id": "nvidia-smi-list",
+      "title": "List GPUs",
+      "command": "nvidia-smi -L",
+      "readOnly": true
+    },
+    {
+      "id": "libcuda",
+      "title": "Locate the CUDA driver library",
+      "command": "ldconfig -p | grep -E 'libcuda\\.so'",
+      "readOnly": true
+    },
+    {
+      "id": "nvcc-host",
+      "title": "Check for nvcc on the host",
+      "command": "nvcc --version",
+      "readOnly": true,
+      "expectExit": [
+        127
+      ],
+      "notes": "Expected to fail: host CUDA toolkit is not installed on this unit."
+    },
+    {
+      "id": "nvpmodel-query",
+      "title": "Query current power mode",
+      "command": "nvpmodel -q",
+      "readOnly": true
+    },
+    {
+      "id": "nvpmodel-modes",
+      "title": "List power modes defined in nvpmodel.conf",
+      "command": "grep -E '^< POWER_MODEL|^< PM_CONFIG' /etc/nvpmodel.conf",
+      "readOnly": true
+    },
+    {
+      "id": "tegrastats",
+      "title": "Sample tegrastats for 3 seconds",
+      "command": "timeout 3 tegrastats --interval 1000",
+      "readOnly": true,
+      "expectExit": [
+        124
+      ],
+      "notes": "timeout ends the stream; exit 124 is expected."
+    },
+    {
+      "id": "thermal-zones",
+      "title": "Read thermal zone temperatures",
+      "command": "for z in /sys/class/thermal/thermal_zone*; do printf '%-16s %s\\n' \"$(cat $z/type)\" \"$(cat $z/temp)\"; done",
+      "readOnly": true
+    },
+    {
+      "id": "ip-link",
+      "title": "List network interfaces",
+      "command": "ip -br link | awk '$1 !~ /^(veth|br-)/ {print $1, $2}'",
+      "readOnly": true
+    },
+    {
+      "id": "docker-version",
+      "title": "Show Docker client/server version",
+      "command": "docker version",
+      "readOnly": true
+    },
+    {
+      "id": "docker-compose-version",
+      "title": "Show Docker Compose version",
+      "command": "docker compose version",
+      "readOnly": true
+    },
+    {
+      "id": "docker-info-runtime",
+      "title": "Show Docker runtimes",
+      "command": "docker info 2>/dev/null | grep -E 'Server Version|Storage Driver|Cgroup Version|Runtimes|Default Runtime'",
+      "readOnly": true
+    },
+    {
+      "id": "docker-daemon-json",
+      "title": "Show Docker daemon config",
+      "command": "cat /etc/docker/daemon.json",
+      "readOnly": true
+    },
+    {
+      "id": "docker-system-df",
+      "title": "Show Docker disk usage",
+      "command": "docker system df",
+      "readOnly": true
+    },
+    {
+      "id": "nvidia-ctk-version",
+      "title": "Show NVIDIA Container Toolkit version",
+      "command": "nvidia-ctk --version",
+      "readOnly": true
+    },
+    {
+      "id": "nvidia-ctk-cdi-list",
+      "title": "List generated CDI devices",
+      "command": "nvidia-ctk cdi list",
+      "readOnly": true
+    },
+    {
+      "id": "gst-version",
+      "title": "Show GStreamer version",
+      "command": "gst-launch-1.0 --version",
+      "readOnly": true
+    },
+    {
+      "id": "host-torch-cuda",
+      "title": "Check PyTorch CUDA on host Python",
+      "command": "python3 -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())'",
+      "readOnly": true
+    },
+    {
+      "id": "docker-gpu-default-runtime",
+      "title": "GPU access in container via default nvidia runtime",
+      "command": "docker run --rm nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader",
+      "readOnly": true,
+      "expectExit": [
+        0
+      ],
+      "timeoutSec": 120,
+      "needsDiskGb": 5
+    },
+    {
+      "id": "docker-gpu-gpus-flag",
+      "title": "GPU access with --gpus all",
+      "command": "docker run --rm --gpus all nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvidia-smi -L",
+      "readOnly": true,
+      "expectExit": [
+        0
+      ],
+      "timeoutSec": 120,
+      "needsDiskGb": 5
+    },
+    {
+      "id": "docker-cdi-device",
+      "title": "GPU access with CDI device name (no spec generated)",
+      "command": "docker run --rm --device nvidia.com/gpu=all ubuntu:22.04 true",
+      "readOnly": true,
+      "expectExit": [
+        125
+      ],
+      "notes": "Expected to fail on this unit: no CDI spec has been generated.",
+      "timeoutSec": 60,
+      "needsDiskGb": 1
+    },
+    {
+      "id": "nvcc-container",
+      "title": "nvcc inside CUDA 13.0 container",
+      "command": "docker run --rm nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvcc --version",
+      "readOnly": true,
+      "expectExit": [
+        0
+      ],
+      "timeoutSec": 120,
+      "needsDiskGb": 5
+    },
+    {
+      "id": "pytorch-container-cuda",
+      "title": "PyTorch CUDA inside NGC PyTorch 25.08",
+      "command": "set -o pipefail; docker run --rm nvcr.io/nvidia/pytorch:25.08-py3 python -c 'import torch; print(\"RESULT\", torch.__version__, torch.version.cuda, torch.cuda.is_available(), torch.cuda.get_device_name(0))' 2>&1 | grep '^RESULT'",
+      "readOnly": true,
+      "expectExit": [
+        0
+      ],
+      "timeoutSec": 300,
+      "needsDiskGb": 30,
+      "notes": "Banner lines are filtered; grep fails (non-zero) if the RESULT line is missing."
+    },
+    {
+      "id": "compose-gpu",
+      "title": "GPU reservation in Docker Compose",
+      "command": "printf 'services:\\n  smi:\\n    image: nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04\\n    command: nvidia-smi -L\\n    deploy:\\n      resources:\\n        reservations:\\n          devices:\\n            - driver: nvidia\\n              count: all\\n              capabilities: [gpu]\\n' | docker compose --ansi never -p nvhub-gpu-test -f - up --abort-on-container-exit --no-color 2>&1 | grep -v -E 'Network|Container|Attaching' ; rc=${PIPESTATUS[1]}; docker compose -p nvhub-gpu-test down >/dev/null 2>&1; exit $rc",
+      "readOnly": true,
+      "expectExit": [
+        0
+      ],
+      "timeoutSec": 120,
+      "needsDiskGb": 5
+    },
+    {
+      "id": "health-check-script",
+      "title": "Run the jetson-health-check.sh snippet",
+      "command": "#!/usr/bin/env bash\n# jetson-health-check.sh: one-screen summary of a Jetson's state. Read-only.\nset -u\nmodel=$(tr -d '\\0' </proc/device-tree/model 2>/dev/null || echo unknown)\nl4t=$(head -1 /etc/nv_tegra_release 2>/dev/null | sed -E 's/^# R([0-9]+) \\(release\\), REVISION: ([0-9.]+).*/\\1.\\2/')\njp=$(dpkg-query -W -f='${Version}' nvidia-jetpack 2>/dev/null || echo \"not installed\")\nmode=$(nvpmodel -q 2>/dev/null | head -1 | sed 's/NV Power Mode: //')\nmem=$(free -h | awk '/^Mem:/ {print $3 \" used / \" $2 \" total\"}')\ndisk=$(df -h / | awk 'NR==2 {print $4 \" free of \" $2}')\ngpu=$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>/dev/null || echo \"nvidia-smi unavailable\")\necho \"Model        : $model\"\necho \"Jetson Linux : R$l4t\"\necho \"JetPack pkg  : $jp\"\necho \"Power mode   : ${mode:-unknown}\"\necho \"GPU          : $gpu\"\necho \"Memory       : $mem\"\necho \"Root disk    : $disk\"\necho \"Temperatures :\"\nfor z in /sys/class/thermal/thermal_zone*; do\n  printf '  %-15s %5.1f C\\n' \"$(cat \"$z/type\")\" \"$(awk '{print $1/1000}' \"$z/temp\")\"\ndone\n",
+      "readOnly": true,
+      "notes": "Exact contents of content/snippets/jetson-health-check.sh piped to bash."
+    },
+    {
+      "id": "torch-cuda-check-script",
+      "title": "Run torch_cuda_check.py in NGC PyTorch 25.08",
+      "readOnly": true,
+      "timeoutSec": 300,
+      "needsDiskGb": 5,
+      "command": "set -o pipefail; docker run --rm -i nvcr.io/nvidia/pytorch:25.08-py3 python - <<'PY' 2>&1 | grep -E '^(torch|built|available|device|GPU not)'\nimport torch\n\nprint(\"torch      :\", torch.__version__)\nprint(\"built CUDA :\", torch.version.cuda)        # None means a CPU-only wheel\nprint(\"available  :\", torch.cuda.is_available())\nif torch.cuda.is_available():\n    print(\"device     :\", torch.cuda.get_device_name(0))\nelse:\n    raise SystemExit(\"GPU not available: results would be CPU-only\")\nPY",
+      "notes": "Exact contents of the torch_cuda_check.py snippet, fed to python via stdin."
+    }
+  ]
+}

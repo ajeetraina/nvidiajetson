@@ -1,0 +1,40 @@
+---
+title: docker system df
+description: See how much disk space Docker images, containers, volumes and build cache use on a Jetson, and how much is reclaimable. Real Jetson AGX Thor output.
+command: docker system df
+category: Docker
+syntax: "docker system df [-v]"
+options:
+  - flag: "-v"
+    description: Per-image, per-container and per-volume breakdown.
+examples:
+  - title: Docker disk usage summary
+    code: docker system df
+    evidence: jetson-agx-thor/2026-12-26/docker-system-df
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier]
+jetpack: ["5.x", "6.x", "7.x"]
+safety: "docker system df is read-only. The cleanup commands below delete data: review the output first. docker image prune -a removes every image not used by a container, including large AI images you may want to keep."
+related: [df, lsblk, docker-info]
+references:
+  - title: docker system df reference
+    url: https://docs.docker.com/reference/cli/docker/system/df/
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/docker-system-df]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Reclaiming space safely
+
+AI images add up fast. On our unit Docker reported about 42 GB of images, most of it reclaimable dangling layers. To remove only **dangling** layers (untagged, unused):
+
+```bash
+docker image prune
+```
+
+We haven't run cleanup on our reference device; it's documented here for completeness.

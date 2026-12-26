@@ -1,0 +1,51 @@
+# Public CI: validates content and builds the static site.
+# It never has access to the physical Jetson. Hardware experiments run only from a
+# maintainer's trusted workstation via scripts/thor/run.mjs, and their sanitized
+# evidence arrives through normal reviewed pull requests.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate content, evidence and internal links
+        run: npm run validate
+      - name: Unit tests (sanitizer)
+        run: npm test
+      - name: Lint
+        run: npm run lint
+      - name: Type-check
+        run: npm run typecheck
+      - name: Build static site
+        run: npm run build
+      - name: Content report
+        run: npm run report
+      - name: Check links in built site (internal only)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir "${{ github.workspace }}/out" --include-fragments=false "out/**/*.html"
+          fail: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out
+          retention-days: 7

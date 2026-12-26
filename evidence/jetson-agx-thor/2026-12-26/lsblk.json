@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "lsblk",
+  "title": "List block devices",
+  "command": "lsblk -e7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 285,
+  "testedAt": "2026-12-26T06:15:07.221Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "NAME           SIZE TYPE FSTYPE MOUNTPOINT\nnvme0n1      953.9G disk        \n├─nvme0n1p1  952.4G part ext4   /\n├─nvme0n1p2    128M part        \n├─nvme0n1p3    768K part        \n├─nvme0n1p4   31.6M part        \n├─nvme0n1p5    128M part        \n├─nvme0n1p6    768K part        \n├─nvme0n1p7   31.6M part        \n├─nvme0n1p8     80M part        \n├─nvme0n1p9    512K part        \n├─nvme0n1p10    64M part vfat   /boot/efi\n├─nvme0n1p11    80M part        \n├─nvme0n1p12   512K part        \n├─nvme0n1p13    64M part        \n├─nvme0n1p14   400M part        \n└─nvme0n1p15 479.5M part        \n",
+  "stderr": "",
+  "notes": null
+}

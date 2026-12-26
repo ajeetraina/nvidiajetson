@@ -1,0 +1,7 @@
+[
+  { "name": "jetson-containers", "repo": "https://github.com/dusty-nv/jetson-containers", "description": "Modular container build system and images for AI/ML packages on Jetson.", "devices": "Orin (JetPack 5/6); check releases for Thor support", "install": "git clone https://github.com/dusty-nv/jetson-containers && bash jetson-containers/install.sh" },
+  { "name": "jetson-inference", "repo": "https://github.com/dusty-nv/jetson-inference", "description": "Classic 'Hello AI World' guide with TensorRT-accelerated vision primitives.", "devices": "Nano, Xavier, Orin (check README for current support)", "install": "See the repository's build-from-source guide." },
+  { "name": "jetson-stats", "repo": "https://github.com/rbonghi/jetson_stats", "description": "jtop monitoring tool and Python library for Jetson telemetry.", "devices": "Nano through Orin; Thor support unverified by us", "install": "See the README (Ubuntu 24.04 requires a PEP 668-aware method)." },
+  { "name": "Jetson AI Lab (generative AI playground)", "repo": "https://github.com/NVIDIA-AI-IOT/jetson-generative-ai-playground", "description": "Source of NVIDIA's Jetson AI Lab tutorials for generative AI on Jetson.", "devices": "Orin and Thor (per tutorial)", "install": "Follow individual tutorials." },
+  { "name": "Isaac ROS common", "repo": "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_common", "description": "Base utilities and development containers for NVIDIA Isaac ROS packages.", "devices": "Orin and Thor (per release notes)", "install": "See Isaac ROS getting-started docs." }
+]

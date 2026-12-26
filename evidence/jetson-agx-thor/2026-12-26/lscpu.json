@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "lscpu",
+  "title": "Show CPU topology",
+  "command": "lscpu | grep -vE '^Vulnerability|^Flags'",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 286,
+  "testedAt": "2026-12-26T06:15:06.027Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "Architecture:                         aarch64\nCPU op-mode(s):                       64-bit\nByte Order:                           Little Endian\nCPU(s):                               14\nOn-line CPU(s) list:                  0-13\nVendor ID:                            ARM\nModel name:                           -\nModel:                                0\nThread(s) per core:                   1\nCore(s) per cluster:                  14\nSocket(s):                            -\nCluster(s):                           1\nStepping:                             r0p0\nCPU(s) scaling MHz:                   52%\nCPU max MHz:                          2601.0000\nCPU min MHz:                          54.0000\nBogoMIPS:                             2000.00\nL1d cache:                            896 KiB (14 instances)\nL1i cache:                            896 KiB (14 instances)\nL2 cache:                             14 MiB (14 instances)\nNUMA node(s):                         1\nNUMA node0 CPU(s):                    0-13\n",
+  "stderr": "",
+  "notes": null
+}

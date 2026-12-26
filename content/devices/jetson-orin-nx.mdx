@@ -1,0 +1,31 @@
+---
+title: Jetson Orin NX
+description: Jetson Orin NX 16GB specifications including Super mode (157 TOPS with JetPack 6.2), power modes, JetPack support and typical edge AI use cases.
+family: Orin
+lifecycle: current
+order: 3
+specs:
+  - { label: AI performance, value: "100 TOPS; 157 TOPS in Super mode (JetPack 6.2+)" }
+  - { label: GPU, value: "1024-core NVIDIA Ampere GPU, 32 Tensor Cores" }
+  - { label: CPU, value: "8-core Arm Cortex-A78AE" }
+  - { label: Memory, value: "16 GB LPDDR5, 102.4 GB/s" }
+  - { label: Power modes, value: "10 W | 15 W | 25 W | 40 W | MAXN SUPER" }
+jetpack: ["5.1.x", "6.x", "7.2.x"]
+maxJetpack: "7.2.2"
+useCases: [Drones and perception, Compact robots, Smart cameras, Small local LLMs]
+lifecycleNote: Commercial Orin modules are listed as available through January 2032.
+references:
+  - title: JetPack 6.2 Super mode announcement
+    url: https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules/
+  - title: Jetson Orin product page
+    url: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/
+verification:
+  status: documentation-verified
+  scope: Specifications from NVIDIA sources. Not on hand.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Super mode
+
+JetPack 6.2 raised Orin NX performance through new power modes rather than new silicon. **MAXN SUPER** is uncapped and sits above the 40 W mode, so make sure your carrier board's cooling and power delivery are rated for it before you switch with [`nvpmodel`](/commands/nvpmodel/).

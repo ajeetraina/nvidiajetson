@@ -1,0 +1,31 @@
+---
+title: Jetson Xavier NX
+description: Jetson Xavier NX specifications (21 TOPS, Volta GPU), final JetPack 5.1.x support, lifecycle dates and when to migrate to Orin NX.
+family: Xavier
+lifecycle: legacy
+order: 6
+specs:
+  - { label: AI performance, value: "21 TOPS" }
+  - { label: GPU, value: "384-core NVIDIA Volta GPU, 48 Tensor Cores" }
+  - { label: CPU, value: "6-core NVIDIA Carmel Arm v8.2" }
+  - { label: Memory, value: "8 GB or 16 GB LPDDR4x, 59.7 GB/s" }
+  - { label: Power modes, value: "10 W | 15 W | 20 W" }
+jetpack: ["4.6.x", "5.1.x"]
+maxJetpack: "5.1.x"
+useCases: [Existing smart camera deployments, Legacy drones]
+lifecycleNote: Xavier NX is listed as available through July 2027.
+references:
+  - title: Jetson Xavier NX product page
+    url: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-xavier-nx
+  - title: Jetson product lifecycle
+    url: https://developer.nvidia.com/embedded/lifecycle
+verification:
+  status: documentation-verified
+  scope: Specifications from NVIDIA sources. Not on hand.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Migration path
+
+Orin NX was designed as the follow-on to Xavier NX in a similar compact module format. Check your carrier board vendor's compatibility statement before you plan a drop-in swap. Software moves from L4T r35 (JetPack 5.1) to r36 (JetPack 6) or JetPack 7.2.

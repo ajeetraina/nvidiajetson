@@ -1,0 +1,29 @@
+---
+title: Jetson Nano
+description: Original Jetson Nano (Maxwell, 4 GB) specifications, final JetPack 4.6.x support, lifecycle status and why new projects should start on Orin Nano.
+family: Nano
+lifecycle: legacy
+order: 7
+specs:
+  - { label: GPU, value: "128-core NVIDIA Maxwell GPU" }
+  - { label: CPU, value: "Quad-core Arm Cortex-A57" }
+  - { label: Memory, value: "4 GB 64-bit LPDDR4, 25.6 GB/s" }
+jetpack: ["4.6.x"]
+maxJetpack: "4.6.x"
+useCases: [Education, Existing hobby projects]
+lifecycleNote: NVIDIA lists Jetson Nano as available through January 2027.
+references:
+  - title: Jetson Nano developer page
+    url: https://developer.nvidia.com/embedded/jetson-nano
+  - title: Jetson product lifecycle
+    url: https://developer.nvidia.com/embedded/lifecycle
+verification:
+  status: documentation-verified
+  scope: Specifications from NVIDIA's developer page. Not on hand.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Stuck on Ubuntu 18.04
+
+JetPack 4.6.x is the final release for the original Nano. It's based on Ubuntu 18.04 with Python 3.6, so most modern AI frameworks and containers won't install. The **Orin Nano Super** is the practical successor for learning projects.

@@ -1,0 +1,53 @@
+---
+title: "nvcc: command not found on Jetson"
+description: Fix "nvcc command not found" on Jetson. Tell a missing CUDA toolkit apart from a PATH problem, and use the verified CUDA 13.0 container on Jetson Thor.
+error: "bash: nvcc: command not found"
+affected: [Jetson AGX Thor, Jetson Orin family, JetPack 5.x, 6.x, 7.x]
+causes:
+  - "The CUDA toolkit isn't installed: the nvidia-jetpack meta-package is missing."
+  - The toolkit is installed but /usr/local/cuda/bin isn't on PATH (common on fresh JetPack installs).
+diagnostics:
+  - title: Is the toolkit present at all?
+    code: ls -d /usr/local/cuda*/bin/nvcc 2>/dev/null || echo "no toolkit"
+  - title: Is the JetPack meta-package installed?
+    code: apt-cache policy nvidia-jetpack | head -3
+    evidence: jetson-agx-thor/2026-12-26/jetpack-version
+  - title: Reproduce the error
+    code: nvcc --version
+    evidence: jetson-agx-thor/2026-12-26/nvcc-host
+solutions:
+  - title: If the toolkit exists, fix PATH
+    code: |
+      echo 'export PATH=/usr/local/cuda/bin:$PATH' >> ~/.bashrc
+      echo 'export LD_LIBRARY_PATH=/usr/local/cuda/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
+      source ~/.bashrc
+    detail: Standard CUDA post-install step.
+    status: documentation-verified
+  - title: Use nvcc from the CUDA devel container
+    code: docker run --rm --gpus all nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvcc --version
+    detail: No host changes needed. Verified on our Thor.
+    status: hardware-verified
+    evidence: jetson-agx-thor/2026-12-26/nvcc-container
+  - title: Install JetPack components
+    code: sudo apt update && sudo apt install nvidia-jetpack
+    detail: Installs CUDA, cuDNN, TensorRT and more matching your L4T release. Several GB. Not yet run on our unit.
+    status: documentation-verified
+prevention:
+  - Record the JetPack meta-package state in every bug report (see the health check snippet).
+related: [torch-cuda-not-available-on-host]
+references:
+  - title: CUDA installation guide for Linux (post-installation actions)
+    url: https://docs.nvidia.com/cuda/cuda-installation-guide-linux/
+  - title: JetPack 7.0 archive
+    url: https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.0
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/nvcc-host, jetson-agx-thor/2026-12-26/jetpack-version, jetson-agx-thor/2026-12-26/nvcc-container]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+On Jetson, "CUDA works" and "nvcc exists" are different claims. `nvidia-smi` showing *CUDA Version 13.0* only describes the driver.

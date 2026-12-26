@@ -1,0 +1,38 @@
+---
+title: uname
+description: Print the Linux kernel release and architecture on Jetson with uname. Real Jetson AGX Thor output showing the 6.8 tegra kernel on aarch64.
+command: uname
+category: System information
+syntax: "uname [-a] [-r] [-m] [-s] [-o]"
+options:
+  - flag: "-r"
+    description: Kernel release, for example 6.8.12-tegra.
+  - flag: "-m"
+    description: Machine hardware name (aarch64 on all Jetson modules).
+  - flag: "-a"
+    description: All fields, including hostname and build date.
+examples:
+  - title: Kernel name, release, machine and OS
+    code: uname -srmo
+    evidence: jetson-agx-thor/2026-12-26/uname
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only. Note that uname -a includes your hostname; strip it before sharing output publicly.
+related: [nv-tegra-release, lscpu, device-tree-model]
+references:
+  - title: uname(1) manual page
+    url: https://man7.org/linux/man-pages/man1/uname.1.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/uname]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Why the kernel version matters on Jetson
+
+Kernel modules such as camera drivers and out-of-tree network drivers must match the running kernel exactly. Jetson Thor on JetPack 7 runs **Linux 6.8** (`6.8.12-tegra`), a big jump from 5.15 on JetPack 6 Orin. Drivers built for Orin won't load on Thor without a rebuild.

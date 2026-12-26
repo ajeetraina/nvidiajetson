@@ -1,0 +1,41 @@
+---
+title: Orin (L4T r36) container images fail on Jetson Thor
+description: Why container images built for Jetson Orin on JetPack 6 (L4T r36, l4t-* bases) are the wrong target for Jetson Thor on JetPack 7, and what to use instead.
+error: "Possible symptoms: missing libraries, CUDA initialization failures or 'no kernel image is available' when running JetPack 6 / r36 images on Thor"
+affected: [Jetson AGX Thor, JetPack 7.x]
+causes:
+  - Images tagged for L4T r36 are built against JetPack 6's Jetson-specific CUDA stack on Ubuntu 22.04.
+  - Jetson Thor on JetPack 7 uses the unified SBSA CUDA 13 stack on Ubuntu 24.04, and its Blackwell GPU needs code built for its architecture.
+diagnostics:
+  - title: Check what the host runs
+    code: cat /etc/nv_tegra_release
+    evidence: jetson-agx-thor/2026-12-26/l4t-version
+  - title: Inspect an image's labels and base before running it
+    code: docker image inspect <image> --format '{{json .Config.Labels}}'
+solutions:
+  - title: Use standard arm64 NGC images built for CUDA 13
+    code: docker run --rm --gpus all nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvidia-smi -L
+    detail: Standard NGC arm64 images ran directly on our Thor. NVIDIA notes the -igpu tag isn't needed on Thor.
+    status: hardware-verified
+    evidence: jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag
+  - title: Rebuild community images for JetPack 7
+    detail: Look for image tags that explicitly target JetPack 7 / L4T r38 or CUDA 13 on arm64. Don't assume an Orin tag works.
+    status: documentation-verified
+prevention:
+  - Put the target L4T release in your image tags (for example, -r38.2).
+related: [cdi-unresolvable-device, nvcc-command-not-found]
+references:
+  - title: JetPack 7.0 / Jetson Linux 38.2 announcement
+    url: https://forums.developer.nvidia.com/t/jetpack-7-0-jetson-linux-38-2-for-nvidia-jetson-thor-is-now-live/343127
+  - title: JetPack 7.0 archive
+    url: https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.0
+verification:
+  status: documentation-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  scope: The working path (NGC CUDA 13 arm64 images) is hardware-verified. We haven't reproduced the failure with a specific r36 image yet.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+Most Jetson tutorials on the internet were written for Orin. When an image or guide doesn't name a JetPack version, assume it targets JetPack 6 and verify before you use it on Thor.

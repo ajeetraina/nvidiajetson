@@ -1,0 +1,21 @@
+---
+title: Whisper
+description: "Whisper speech recognition on Jetson: planned model sizes and runtimes for Jetson AGX Thor. Real-time factor pending hardware validation."
+kind: Speech
+frameworks: [PyTorch, whisper.cpp, faster-whisper]
+license: "MIT"
+sizes: [tiny, base, small, large-v3]
+quantizations: [FP16, INT8]
+results:
+  - device: Jetson AGX Thor
+    jetpack: "7.0"
+    configuration: Not yet run
+    status: not-yet-tested
+references:
+  - title: "OpenAI Whisper on GitHub"
+    url: https://github.com/openai/whisper
+verification:
+  status: not-yet-tested
+published: "2026-12-26"
+updated: "2026-12-26"
+---

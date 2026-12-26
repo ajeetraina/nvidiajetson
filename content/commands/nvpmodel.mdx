@@ -1,0 +1,65 @@
+---
+title: nvpmodel
+description: Query and change Jetson power modes with nvpmodel. Jetson AGX Thor exposes MAXN and 120W on JetPack 7.0. Real query output and safety notes.
+command: nvpmodel
+category: Power management
+syntax: "nvpmodel -q [--verbose] | sudo nvpmodel -m <mode-id>"
+requiresSudo: true
+options:
+  - flag: "-q"
+    description: Print the active power mode name and ID.
+  - flag: "-m <id>"
+    description: Switch to power mode <id> (requires sudo). IDs differ per module.
+  - flag: "-p --verbose"
+    description: Print the mode definitions (CPU cores, clocks, power budget).
+examples:
+  - title: Query the current power mode
+    code: nvpmodel -q
+    evidence: jetson-agx-thor/2026-12-26/nvpmodel-query
+  - title: List modes defined for this module
+    code: grep -E '^< POWER_MODEL|^< PM_CONFIG' /etc/nvpmodel.conf
+    evidence: jetson-agx-thor/2026-12-26/nvpmodel-modes
+  - title: Switch to MAXN (mode 0 on AGX Thor)
+    code: sudo nvpmodel -m 0
+    note: Documented usage. Not executed by our runner, because changing power modes needs explicit approval.
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: "-q is read-only. -m changes clocks and power budget: make sure cooling and the power supply can sustain the new mode. Some mode changes may require a reboot; nvpmodel prompts when they do."
+errors:
+  - error: "NVPM ERROR: Invalid mode"
+    cause: Mode IDs are module-specific. Orin IDs (for example 15W/30W profiles) don't exist on Thor.
+    fix: Read /etc/nvpmodel.conf on the device and use an ID listed there.
+  - error: Permission denied when setting a mode
+    cause: Changing modes writes to sysfs and needs root.
+    fix: Use sudo nvpmodel -m <id>.
+related: [jetson-clocks, tegrastats, thermal-zones]
+references:
+  - title: Jetson Linux Developer Guide r38.2 (Platform Power and Performance)
+    url: https://docs.nvidia.com/jetson/archives/r38.2/DeveloperGuide/index.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/nvpmodel-query, jetson-agx-thor/2026-12-26/nvpmodel-modes]
+  scope: Query verified. Mode switching (-m) documented only.
+published: "2026-12-26"
+updated: "2026-12-26"
+featured: true
+---
+
+## Power modes on Jetson AGX Thor
+
+Our AGX Thor Developer Kit on JetPack 7.0 defines **two** modes in `/etc/nvpmodel.conf`:
+
+| ID | Name | Notes |
+|---|---|---|
+| 0 | MAXN | Highest performance, no fixed module budget |
+| 1 | 120W | **Default** on our unit |
+
+That is far fewer than Orin, which ships several fixed-budget profiles. Guides written for Orin that tell you to run `nvpmodel -m 2` or similar **do not apply** to Thor.
+
+## Benchmarking tip
+
+Always record the power mode alongside results. Every benchmark on this site states it, and our evidence files capture it automatically.

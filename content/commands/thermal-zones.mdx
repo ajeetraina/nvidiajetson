@@ -1,0 +1,36 @@
+---
+title: Read thermal zones
+description: Read Jetson CPU, GPU, SoC and junction temperatures from /sys/class/thermal without extra tools. Real Jetson AGX Thor thermal zone names and values.
+command: cat /sys/class/thermal/thermal_zone*/temp
+category: Thermal monitoring
+syntax: "cat /sys/class/thermal/thermal_zone<N>/{type,temp}"
+examples:
+  - title: Print every thermal zone with its name
+    code: |
+      for z in /sys/class/thermal/thermal_zone*; do
+        printf '%-16s %s\n' "$(cat $z/type)" "$(cat $z/temp)"
+      done
+    evidence: jetson-agx-thor/2026-12-26/thermal-zones
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only. Don't write to trip_point files; thermal limits protect the hardware.
+related: [tegrastats, jetson-clocks, nvpmodel]
+references:
+  - title: Linux kernel thermal sysfs API
+    url: https://docs.kernel.org/driver-api/thermal/sysfs-api.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/thermal-zones]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Units and zone names
+
+Values are in **millidegrees Celsius**: `42343` means 42.3 °C. Our Thor exposes five zones: `cpu-thermal`, `gpu-thermal`, `tj-thermal` (junction, the hottest point), `soc012-thermal` and `soc345-thermal`. Zone numbering can change between releases, so always match on the `type` name, not the index.
+
+This approach works inside minimal containers and scripts where [`tegrastats`](/commands/tegrastats/) isn't available.

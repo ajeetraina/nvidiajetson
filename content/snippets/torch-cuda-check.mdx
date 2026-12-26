@@ -1,0 +1,35 @@
+---
+title: Check PyTorch CUDA availability
+description: A Python check that prints the PyTorch version, its CUDA build and whether the GPU is usable. Run it before any Jetson benchmark to avoid silent CPU fallback.
+language: python
+filename: torch_cuda_check.py
+code: |
+  import torch
+
+  print("torch      :", torch.__version__)
+  print("built CUDA :", torch.version.cuda)        # None means a CPU-only wheel
+  print("available  :", torch.cuda.is_available())
+  if torch.cuda.is_available():
+      print("device     :", torch.cuda.get_device_name(0))
+  else:
+      raise SystemExit("GPU not available: results would be CPU-only")
+dependencies: [Python 3, PyTorch]
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano]
+run: |
+  # in the NGC container (verified on Thor):
+  docker run --rm -i --gpus all nvcr.io/nvidia/pytorch:25.08-py3 python - < torch_cuda_check.py
+expected: "available  : True / device : NVIDIA Thor (container). On our host's pip wheel: built CUDA None, available False."
+evidence: jetson-agx-thor/2026-12-26/torch-cuda-check-script
+related: [nvcc, docker-run-gpus]
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  cuda: "13.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/torch-cuda-check-script, jetson-agx-thor/2026-12-26/host-torch-cuda]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+The script exits non-zero when the GPU is missing, so you can put it at the top of benchmark scripts and CI jobs that run on Jetson hardware.

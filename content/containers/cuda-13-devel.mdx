@@ -1,0 +1,51 @@
+---
+title: CUDA 13.0 devel (Ubuntu 24.04)
+description: Run the NGC CUDA 13.0 development container on Jetson Thor for nvcc and CUDA builds without installing the toolkit on the host. Verified commands.
+image: nvcr.io/nvidia/cuda
+tag: 13.0.0-devel-ubuntu24.04
+category: Development environments
+architectures: [linux/arm64, linux/amd64]
+size: 6.51 GB (on our Thor)
+pull: docker pull nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04
+run: docker run --rm -it --gpus all -v "$PWD":/src -w /src nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 bash
+compose: |
+  services:
+    cuda-dev:
+      image: nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04
+      command: sleep infinity
+      volumes: ["./:/src"]
+      working_dir: /src
+      deploy:
+        resources:
+          reservations:
+            devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+gpu: "--gpus all, or the default nvidia runtime. CDI (--device nvidia.com/gpu=all) needs a generated spec."
+env:
+  - name: NVIDIA_VISIBLE_DEVICES
+    description: Set by the image; controls which GPUs the runtime exposes.
+source: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/cuda
+related: [nvcc, docker-run-gpus, docker-compose-gpu]
+references:
+  - title: NGC CUDA container
+    url: https://catalog.ngc.nvidia.com/orgs/nvidia/containers/cuda
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  cuda: "13.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/nvcc-container, jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag, jetson-agx-thor/2026-12-26/compose-gpu]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Why this image on Thor
+
+Jetson Thor uses NVIDIA's unified arm64 (SBSA) CUDA stack, so the standard NGC CUDA images run directly, with no Jetson-specific `l4t-*` base required. On our unit, `nvcc` inside this image reports **release 13.0, V13.0.48**, and the GPU is visible as **NVIDIA Thor**.
+
+<Evidence id="jetson-agx-thor/2026-12-26/nvcc-container" />
+
+## Troubleshooting
+
+- **CDI error** (`unresolvable CDI devices`): see [docker run --gpus all](/commands/docker-run-gpus/).
+- **Disk space**: the image is 6.5 GB. Check with [`docker system df`](/commands/docker-system-df/).

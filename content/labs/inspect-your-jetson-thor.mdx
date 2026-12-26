@@ -1,0 +1,77 @@
+---
+title: Inspect your Jetson Thor
+description: Hands-on lab. In 20 minutes, identify your Jetson Thor's hardware, Jetson Linux release, JetPack state, power mode, thermals and GPU container access.
+path: Jetson Thor Fundamentals
+order: 1
+duration: 20 minutes
+difficulty: Beginner
+execution: real-hardware
+objectives:
+  - Identify the module, CPU and memory of your Jetson
+  - Tell the Jetson Linux release apart from the JetPack SDK installation state
+  - Read power mode, power draw and temperatures
+  - Prove that containers can reach the GPU
+prerequisites:
+  - A Jetson AGX Thor Developer Kit with JetPack 7.x flashed
+  - A terminal on the device or over SSH
+  - Docker with the NVIDIA Container Toolkit (preinstalled on our unit)
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/device-model, jetson-agx-thor/2026-12-26/l4t-version, jetson-agx-thor/2026-12-26/jetpack-version, jetson-agx-thor/2026-12-26/nvpmodel-query, jetson-agx-thor/2026-12-26/tegrastats, jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+Every output on this page was captured on our physical Jetson AGX Thor by the site's experiment runner. Yours should look similar. Differences in versions are expected if you run a newer JetPack.
+
+## Step 1: Identify the hardware
+
+```bash
+tr -d '\0' </proc/device-tree/model; echo
+```
+
+<Evidence id="jetson-agx-thor/2026-12-26/device-model" />
+
+**Check:** the output names an AGX Thor. If it says Orin, use the [Orin device guide](/devices/jetson-agx-orin/), because several later steps differ.
+
+## Step 2: Find the Jetson Linux release
+
+<Evidence id="jetson-agx-thor/2026-12-26/l4t-version" />
+
+`R38 … REVISION: 2.0` means Jetson Linux 38.2.0, the base of JetPack 7.0. More on mapping in [cat /etc/nv_tegra_release](/commands/nv-tegra-release/).
+
+## Step 3: Is the JetPack SDK installed?
+
+<Evidence id="jetson-agx-thor/2026-12-26/jetpack-version" />
+
+`Installed: (none)` means CUDA, cuDNN and TensorRT aren't on the host. That's fine for this lab; we use containers in step 6.
+
+## Step 4: Power mode
+
+<Evidence id="jetson-agx-thor/2026-12-26/nvpmodel-query" />
+
+AGX Thor offers MAXN and 120W. Don't change modes in this lab; [nvpmodel](/commands/nvpmodel/) explains how.
+
+## Step 5: Power and thermals
+
+<Evidence id="jetson-agx-thor/2026-12-26/tegrastats" />
+
+Find `VIN` (total input power) and `tj` (junction temperature). At idle our unit drew about 28 W with tj around 43 °C. The `timeout` exit code 124 is expected.
+
+## Step 6: GPU access from a container
+
+<Evidence id="jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag" />
+
+**Check:** you see `GPU 0: NVIDIA Thor`. If you get a CDI error instead, see [this fix](/troubleshooting/cdi-unresolvable-device/).
+
+## Verify your results
+
+You're done when you can answer: Which L4T release? Is nvidia-jetpack installed? Which power mode? Can containers see the GPU? The [health check script](/snippets/jetson-health-check/) answers all four in one go.
+
+## Cleanup
+
+Nothing to clean up: every command was read-only or used `--rm`. If you pulled the CUDA image just for this lab and want the 6.5 GB back, run `docker rmi nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04`.

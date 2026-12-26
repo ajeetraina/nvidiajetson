@@ -1,0 +1,69 @@
+---
+title: nvidia-smi
+description: Check GPU name, driver and CUDA version on Jetson Thor with nvidia-smi. Real JetPack 7 output, what is and isn't supported, and CSV queries.
+command: nvidia-smi
+category: GPU
+syntax: "nvidia-smi [-L] [--query-gpu=<fields> --format=csv[,noheader]] [-q]"
+options:
+  - flag: "-L"
+    description: List GPUs with their UUIDs.
+  - flag: "--query-gpu=<fields>"
+    description: Return selected fields such as name, driver_version or compute_mode. Use with --format=csv.
+  - flag: "--format=csv,noheader"
+    description: Machine-readable output for scripts.
+  - flag: "-q"
+    description: Full detailed query; many fields report N/A on integrated Jetson GPUs.
+examples:
+  - title: Default status table
+    code: nvidia-smi
+    evidence: jetson-agx-thor/2026-12-26/nvidia-smi
+  - title: Script-friendly query
+    code: nvidia-smi --query-gpu=name,driver_version,compute_mode --format=csv
+    evidence: jetson-agx-thor/2026-12-26/nvidia-smi-query
+  - title: List GPUs
+    code: nvidia-smi -L
+    evidence: jetson-agx-thor/2026-12-26/nvidia-smi-list
+devices: [Jetson AGX Thor]
+jetpack: ["7.x"]
+safety: Read-only. Query flags are safe; avoid management flags (-pm, -pl, -r) which are not applicable to Jetson integrated GPUs.
+errors:
+  - error: "nvidia-smi: command not found (on Orin/Xavier)"
+    cause: JetPack 5/6 on Orin and earlier do not ship nvidia-smi for the integrated GPU.
+    fix: Use tegrastats or jtop on those devices. nvidia-smi support is a Jetson Thor / JetPack 7 feature.
+  - error: "Memory-Usage: Not Supported"
+    cause: Thor's GPU uses unified system memory, so there is no separate framebuffer to report.
+    fix: Read memory pressure from free -h or tegrastats RAM instead.
+related: [tegrastats, nvcc, docker-run-gpus, nvidia-ctk]
+references:
+  - title: NVIDIA System Management Interface documentation
+    url: https://docs.nvidia.com/deploy/nvidia-smi/index.html
+  - title: JetPack 7.0 release (Jetson Thor)
+    url: https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.0
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  cuda: "13.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/nvidia-smi, jetson-agx-thor/2026-12-26/nvidia-smi-query, jetson-agx-thor/2026-12-26/nvidia-smi-list]
+published: "2026-12-26"
+updated: "2026-12-26"
+featured: true
+---
+
+## nvidia-smi on Jetson Thor
+
+On Jetson Thor, `nvidia-smi` works on the host. That is new compared with Orin. Our unit reports **NVIDIA Thor, driver 580.00, CUDA Version 13.0**.
+
+The CUDA version shown is the highest CUDA runtime the **driver** supports. It does *not* mean the CUDA toolkit is installed. On our unit `nvcc` is absent from the host; see [`nvcc`](/commands/nvcc/).
+
+## What reports N/A
+
+| Column | Thor output | Why |
+|---|---|---|
+| Temp / Pwr | `N/A` | Use `tegrastats` for rail power and thermal zones |
+| Memory-Usage | `Not Supported` | Unified memory, no dedicated VRAM |
+| GPU-Util | Reported (`0%` at idle) | Works, and the best quick load indicator on Thor |
+
+Use nvidia-smi for *identity and utilization*, and [`tegrastats`](/commands/tegrastats/) for *power and temperature*.

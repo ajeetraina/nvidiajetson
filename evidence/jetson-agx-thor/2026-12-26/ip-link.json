@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "ip-link",
+  "title": "List network interfaces",
+  "command": "ip -br link | awk '$1 !~ /^(veth|br-)/ {print $1, $2}'",
+  "expectExit": [
+    0
+  ],
+  "exitCode": 0,
+  "status": "passed",
+  "durationMs": 319,
+  "testedAt": "2026-12-26T06:15:13.501Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "lo UNKNOWN\ncan0 DOWN\ncan1 DOWN\ncan2 DOWN\nmgbe0_0 DOWN\ncan3 DOWN\nmgbe1_0 DOWN\nmgbe2_0 DOWN\nmgbe3_0 DOWN\nenP2p1s0 DOWN\nwlP1p1s0 UP\nl4tbr0 DOWN\nusb0 DOWN\nusb1 DOWN\ndocker0 UP\n",
+  "stderr": "",
+  "notes": null
+}

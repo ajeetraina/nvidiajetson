@@ -1,0 +1,48 @@
+---
+title: cat /etc/nv_tegra_release
+description: Find the exact Jetson Linux (L4T) release on any Jetson by reading /etc/nv_tegra_release. Real Jetson AGX Thor output and how to map L4T to JetPack.
+command: cat /etc/nv_tegra_release
+category: JetPack
+syntax: "cat /etc/nv_tegra_release"
+examples:
+  - title: Show the L4T release
+    code: cat /etc/nv_tegra_release
+    evidence: jetson-agx-thor/2026-12-26/l4t-version
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only.
+errors:
+  - error: "No such file or directory (inside a container)"
+    cause: Generic containers don't include the host's L4T release file.
+    fix: Run on the host, or mount it read-only with -v /etc/nv_tegra_release:/etc/nv_tegra_release:ro.
+related: [jetpack-version, uname, device-tree-model]
+references:
+  - title: JetPack 7.0 / Jetson Linux 38.2 archive
+    url: https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.0
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/l4t-version]
+published: "2026-12-26"
+updated: "2026-12-26"
+featured: true
+---
+
+## Reading the output
+
+The first line, `# R38 (release), REVISION: 2.0`, means **Jetson Linux 38.2.0**. NVIDIA pairs each Jetson Linux release with a JetPack version:
+
+| Jetson Linux | JetPack | Devices |
+|---|---|---|
+| 38.2 / 38.2.1 | 7.0 | Jetson Thor |
+| 38.4 | 7.1 | Jetson Thor (adds T4000) |
+| 39.2.x | 7.2.x | Jetson Thor and the Orin family |
+| 36.x | 6.x | Orin |
+| 35.x | 5.1.x | Orin, Xavier |
+
+`KERNEL_VARIANT: oot` indicates the out-of-tree kernel module build used by this release.
+
+JetPack is a set of SDK components on top of Jetson Linux, so the L4T release alone doesn't tell you whether CUDA, cuDNN or TensorRT are installed. See [Check JetPack version](/commands/jetpack-version/).

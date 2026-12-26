@@ -1,0 +1,33 @@
+---
+title: jtop
+description: jtop from jetson-stats is an interactive Jetson monitor. Installation notes for Ubuntu 24.04 (PEP 668) and why it's untested on Jetson Thor here.
+command: jtop
+category: Power management
+syntax: "jtop"
+examples:
+  - title: Install jetson-stats (documented method)
+    code: sudo pip3 install -U jetson-stats
+    note: On Ubuntu 24.04 this is likely to fail with "externally-managed-environment" (PEP 668). Check the jetson-stats README for the currently recommended install method.
+devices: [Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano]
+jetpack: ["4.x", "5.x", "6.x"]
+safety: Installs a system service (jtop.service) running as root. Review the project before installing on production devices.
+errors:
+  - error: "error: externally-managed-environment"
+    cause: Ubuntu 24.04 (JetPack 7) marks the system Python as externally managed (PEP 668).
+    fix: Follow the jetson-stats README for Ubuntu 24.04. Avoid --break-system-packages on production systems.
+related: [tegrastats, nvidia-smi, nvpmodel]
+references:
+  - title: jetson-stats on GitHub
+    url: https://github.com/rbonghi/jetson_stats
+verification:
+  status: not-yet-tested
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  scope: jtop is not installed on our Thor. Jetson Thor support has not been verified by us.
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Status on Jetson Thor
+
+jtop is the most popular third-party Jetson monitor, but it isn't installed on our reference Thor and we haven't verified Thor support. Until we do, use [`tegrastats`](/commands/tegrastats/) for power and temperatures and [`nvidia-smi`](/commands/nvidia-smi/) for GPU utilization. Both are verified on Thor.

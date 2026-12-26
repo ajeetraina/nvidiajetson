@@ -1,0 +1,28 @@
+{
+  "schema": "evidence/v1",
+  "id": "tegrastats",
+  "title": "Sample tegrastats for 3 seconds",
+  "command": "timeout 3 tegrastats --interval 1000",
+  "expectExit": [
+    124
+  ],
+  "exitCode": 124,
+  "status": "passed",
+  "durationMs": 3321,
+  "testedAt": "2026-12-26T06:15:12.822Z",
+  "context": {
+    "device": "NVIDIA Jetson AGX Thor Developer Kit",
+    "jetsonLinux": "R38 (release), REVISION: 2.0",
+    "jetpackBase": "7.0",
+    "kernel": "6.8.12-tegra",
+    "os": "Ubuntu 24.04.3 LTS",
+    "gpuDriver": "580.00",
+    "cudaDriverApi": "13.0",
+    "docker": "28.5.1",
+    "containerToolkit": "1.18.0-rc.4",
+    "powerMode": "120W"
+  },
+  "stdout": "12-26-2026 11:45:10 RAM 4321/125772MB (lfb 5x4MB) CPU [0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,2%@972,0%@972,1%@972,0%@972] cpu@39.437C tj@41.25C soc012@38.968C gpu@41.156C soc345@41.187C VDD_GPU 5519mW/5519mW VDD_CPU_SOC_MSS 6702mW/6702mW VIN_SYS_5V0 6269mW/6269mW VIN 26538mW/13269mW\n12-26-2026 11:45:11 RAM 4321/125772MB (lfb 5x4MB) CPU [1%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,0%@972,1%@972,0%@972] cpu@39.406C tj@41.25C soc012@38.937C gpu@41.25C soc345@41.125C VDD_GPU 5519mW/5519mW VDD_CPU_SOC_MSS 6702mW/6702mW VIN_SYS_5V0 6269mW/6269mW VIN 25262mW/16267mW\n",
+  "stderr": "",
+  "notes": "timeout ends the stream; exit 124 is expected."
+}

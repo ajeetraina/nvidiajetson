@@ -1,0 +1,25 @@
+---
+title: GPU-in-Docker smoke test
+description: One-line test that proves a Docker container can reach the Jetson GPU, plus the output you should see on Jetson Thor with JetPack 7.
+language: bash
+filename: gpu-smoke-test.sh
+code: |
+  docker run --rm --gpus all nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 nvidia-smi -L
+dependencies: [Docker, NVIDIA Container Toolkit, "nvcr.io/nvidia/cuda:13.0.0-devel-ubuntu24.04 (~6.5 GB)"]
+devices: [Jetson AGX Thor]
+run: bash gpu-smoke-test.sh
+expected: "GPU 0: NVIDIA Thor (UUID: GPU-...)"
+evidence: jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag
+related: [docker-run-gpus, nvidia-ctk, docker-info]
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  cuda: "13.0"
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/docker-gpu-gpus-flag]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+If this fails, work through [docker info](/commands/docker-info/) and [nvidia-ctk](/commands/nvidia-ctk/) before you debug your application.

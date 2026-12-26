@@ -1,0 +1,41 @@
+---
+title: free
+description: Check total, used and available memory on Jetson with free -h. On Jetson the CPU and GPU share this memory. Real 128 GB Jetson AGX Thor output.
+command: free
+category: Memory
+syntax: "free [-h] [-m] [-s <seconds>]"
+options:
+  - flag: "-h"
+    description: Human-readable units.
+  - flag: "-s <seconds>"
+    description: Repeat every N seconds.
+examples:
+  - title: Memory summary
+    code: free -h
+    evidence: jetson-agx-thor/2026-12-26/free
+  - title: Key /proc/meminfo fields
+    code: grep -E 'MemTotal|MemAvailable|SwapTotal|CmaTotal' /proc/meminfo
+    evidence: jetson-agx-thor/2026-12-26/meminfo
+devices: [Jetson AGX Thor, Jetson AGX Orin, Jetson Orin NX, Jetson Orin Nano, Jetson Xavier, Jetson Nano, Jetson TX2]
+jetpack: ["4.x", "5.x", "6.x", "7.x"]
+safety: Read-only.
+related: [tegrastats, nvidia-smi, df]
+references:
+  - title: free(1) manual page
+    url: https://man7.org/linux/man-pages/man1/free.1.html
+verification:
+  status: hardware-verified
+  device: Jetson AGX Thor Developer Kit
+  jetpack: "7.0"
+  l4t: R38.2.0
+  tested: "2026-12-26"
+  evidence: [jetson-agx-thor/2026-12-26/free, jetson-agx-thor/2026-12-26/meminfo]
+published: "2026-12-26"
+updated: "2026-12-26"
+---
+
+## Unified memory: why free matters for AI
+
+Jetson has no separate VRAM. Model weights loaded to the "GPU" come out of the same pool `free` reports. That makes the **available** column the practical upper bound for model size plus KV cache.
+
+Our Thor reports about **122 GiB total** (out of 128 GB physical; the rest is reserved by firmware and carve-outs) and **no swap**. For large-model experiments, note the absence of swap: running out of memory triggers the OOM killer instead of slowing down.

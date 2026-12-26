@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "evidence/v1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "command": {
+      "type": "string"
+    },
+    "expectExit": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "exitCode": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "failed"
+      ]
+    },
+    "durationMs": {
+      "type": "number"
+    },
+    "testedAt": {
+      "type": "string"
+    },
+    "context": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "stdout": {
+      "type": "string"
+    },
+    "stderr": {
+      "type": "string"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "command",
+    "expectExit",
+    "exitCode",
+    "status",
+    "durationMs",
+    "testedAt",
+    "context",
+    "stdout",
+    "stderr",
+    "notes"
+  ]
+}
