@@ -3,18 +3,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fafaf8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --muted: #f3f4f1;
-  --border: #e3e5e0;
-  --border-strong: #d0d4cd;
-  --fg: #1b1f1d;
-  --fg-muted: #59615d;
-  --fg-subtle: #858c88;
-  --accent: #2b7a4b;
-  --accent-strong: #1f6139;
-  --accent-soft: #e9f4ed;
-  --accent-ring: #8cc9a3;
+  --muted: #f6f7f5;
+  --border: #e5e7e3;
+  --border-strong: #d3d6d0;
+  --fg: #0e100f;
+  --fg-muted: #555b57;
+  --fg-subtle: #7d837f;
+  --accent: #3a7d0a;
+  --accent-strong: #2e6608;
+  --accent-soft: #eef6e4;
+  --accent-ring: #a9d17a;
+  --lime: #8cc63f;
+  --lime-dark: #6ea32a;
+  --lime-darker: #557f1f;
   --warn: #9a6a00;
   --warn-soft: #fbf3df;
   --danger: #b4372f;
@@ -34,10 +37,13 @@
   --fg: #e5e9e6;
   --fg-muted: #a0a8a4;
   --fg-subtle: #737c77;
-  --accent: #5bc286;
-  --accent-strong: #7dd3a0;
-  --accent-soft: #15241b;
-  --accent-ring: #2f6b47;
+  --accent: #8fd14f;
+  --accent-strong: #a8de74;
+  --accent-soft: #1a2512;
+  --accent-ring: #4d7a26;
+  --lime: #7ab532;
+  --lime-dark: #5e8f22;
+  --lime-darker: #476d19;
   --warn: #e0b44c;
   --warn-soft: #2a2312;
   --danger: #ef7d74;
@@ -61,6 +67,9 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ring: var(--accent-ring);
+  --color-lime: var(--lime);
+  --color-lime-dark: var(--lime-dark);
+  --color-lime-darker: var(--lime-darker);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
@@ -69,7 +78,7 @@
   --color-info-soft: var(--info-soft);
   --color-term-bg: var(--term-bg);
   --color-term-fg: var(--term-fg);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -80,7 +89,7 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-feature-settings: "ss01", "cv11";
+  font-feature-settings: "cv11", "ss01";
 }
 
 ::selection {

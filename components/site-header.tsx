@@ -9,12 +9,12 @@ import { MobileNav } from "./mobile-nav";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/75">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur supports-[backdrop-filter]:bg-bg/85">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${site.brand} home`}>
           <Logo />
           <span className="leading-tight">
-            <span className="block whitespace-nowrap text-[15px] font-semibold tracking-tight">Jetson Developer Hub</span>
+            <span className="block whitespace-nowrap text-[17px] font-bold tracking-tight">Jetson Developer Hub</span>
             <span className="block text-[11px] text-fg-subtle">by Collabnix</span>
           </span>
         </Link>
@@ -28,7 +28,7 @@ export function SiteHeader() {
                   <Link
                     href={g.href}
                     {...(external ? { target: "_blank", rel: "noopener" } : {})}
-                    className="flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-[13px] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg"
+                    className="flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-[13.5px] font-medium text-fg transition-colors hover:bg-muted hover:text-accent"
                   >
                     {g.label}
                     {g.items && <ChevronDown className="size-3.5 opacity-60" aria-hidden />}
