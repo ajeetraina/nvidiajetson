@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "npx serve@latest out",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "validate": "node scripts/validate-content.mjs",
     "schemas": "node --experimental-strip-types scripts/export-schemas.mts",
     "report": "node scripts/content-report.mjs",
