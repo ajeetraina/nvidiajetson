@@ -1,0 +1,69 @@
+# NVIDIA Jetson Developer Hub by Collabnix
+
+An independent, hardware-backed knowledge portal for NVIDIA Jetson developers: commands, containers, AI models, benchmarks and troubleshooting, validated on real devices.
+
+**Production site (planned):** https://nvidiajetson.collabnix.com
+
+> This is a community project by [Collabnix](https://collabnix.com). It is **not** affiliated with, operated by, or endorsed by NVIDIA. "NVIDIA" and "Jetson" are trademarks of NVIDIA Corporation.
+
+## What makes this different
+
+- **Hardware verified:** content is marked *Hardware Verified* only when the experiment actually passed on a physical device. Evidence is captured for every run.
+- **Version-explicit:** every page states the exact device, JetPack, Jetson Linux and CUDA versions it was tested on.
+- **No fabricated output:** terminal output and benchmarks come from real runs, sanitized of sensitive data.
+
+### Validation statuses
+
+| Status | Meaning |
+|---|---|
+| Hardware Verified | Passed on the named physical device |
+| Documentation Verified | Checked against official NVIDIA docs, not yet run on hardware |
+| Experimental | Works, with caveats or unstable results |
+| Not Yet Tested | Documented but unvalidated |
+| Deprecated | No longer applies to current releases |
+
+## Reference device
+
+| | |
+|---|---|
+| Device | Jetson AGX Thor Developer Kit (128 GB) |
+| Jetson Linux | R38.2.0 (JetPack 7.0 base) |
+| OS / Kernel | Ubuntu 24.04.3 / 6.8.12-tegra |
+| GPU driver / CUDA | 580.00 / CUDA 13.0 (containers) |
+| Docker | 28.5.1, Compose v2.40.2, NVIDIA Container Toolkit 1.18.0-rc.4 |
+
+Full details: [`inventory/jetson-agx-thor.md`](inventory/jetson-agx-thor.md) · Compatibility notes: [`docs/thor-compatibility-report.md`](docs/thor-compatibility-report.md)
+
+## Project status
+
+| Phase | Status |
+|---|---|
+| 1. Device connection & hardware inventory | ✅ Done |
+| 2. Hardware validation framework | ⏳ Next |
+| 3. Command knowledge base (100 commands, 30 validated) | Planned |
+| 4. AI use-case experiments (Ollama, llama.cpp, vLLM, YOLO, ROS 2…) | Planned |
+| 5. Website (Next.js, TypeScript, Tailwind, MDX, Cloudflare Pages) | Planned |
+| 6. SEO & structured data | Planned |
+| 7. CI: linting, content validation, link checks | Planned |
+| 8. Editorial workflow with human review | Planned |
+
+## Repository layout
+
+```
+inventory/      Sanitized hardware inventories (JSON + Markdown)
+docs/           Compatibility reports and project docs
+evidence/       Sanitized experiment evidence (raw output is gitignored)
+```
+
+More directories (`app/`, `content/`, `experiments/`, `schemas/`, `scripts/`, `tests/`) will be added as the phases land.
+
+## Contributing
+
+Issues and pull requests are welcome. If you own Jetson hardware, test results from other devices (Orin Nano, Orin NX, AGX Orin, Thor) are especially valuable. Include the device model and JetPack version with any report.
+
+Hardware experiments are never run from public CI; device access stays separate from pull-request workflows.
+
+## Community
+
+- [Collabnix](https://collabnix.com)
+- [Collabnix on GitHub](https://github.com/collabnix)
