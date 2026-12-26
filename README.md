@@ -2,7 +2,7 @@
 
 An independent, hardware-backed knowledge portal for NVIDIA Jetson developers: commands, containers, AI models, benchmarks and troubleshooting, validated on real devices.
 
-**Production site (planned):** https://nvidiajetson.collabnix.com
+**Production site (planned):** https://jetson.collabnix.com
 
 > This is a community project by [Collabnix](https://collabnix.com). It is **not** affiliated with, operated by, or endorsed by NVIDIA. "NVIDIA" and "Jetson" are trademarks of NVIDIA Corporation.
 
