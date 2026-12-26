@@ -3,7 +3,7 @@ import { Terminal, Code2, Container, Cpu, Gauge, BookOpen, LifeBuoy, FlaskConica
 import { Github } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { SearchTrigger, SearchChip } from "@/components/search-dialog";
-import { DeviceArt } from "@/components/device-art";
+import { DeviceScene } from "@/components/device-art";
 import { EvidenceTerminal } from "@/components/terminal";
 import { ValidationBadge } from "@/components/validation-badge";
 import { DeviceCard, verifiedCountFor } from "@/components/device-card";
@@ -36,7 +36,6 @@ export default function Home() {
   const commands = getCommands();
   const cotd = commandOfTheDay();
   const cotdEvidenceId = cotd.data.examples.find((e) => e.evidence)?.evidence;
-  const heroEvidence = requireEvidence("jetson-agx-thor/2026-12-26/nvidia-smi-list");
   const tegra = requireEvidence("jetson-agx-thor/2026-12-26/tegrastats");
   const all = [...commands, ...getSnippets(), ...getTroubleshooting(), ...getLabs(), ...getContainers()].map((e) => e.data);
   const hvCount = all.filter((x) => x.verification.status === "hardware-verified").length;
@@ -56,41 +55,50 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-surface">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8 lg:py-20">
+      <section className="border-b border-border bg-muted">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:px-8 lg:py-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-bg px-3 py-1 text-xs text-fg-muted">
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-bg px-3 py-1 text-xs font-medium text-fg-muted">
               <span className="size-1.5 rounded-full bg-accent" /> {hvCount} pages hardware-verified on a physical Jetson AGX Thor
             </p>
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Build. Deploy. Accelerate.</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg-muted">
-              Your independent developer hub for NVIDIA Jetson, Edge AI, robotics and accelerated computing.
+            <h1 className="mt-6 text-5xl font-bold tracking-tight sm:text-6xl">Build. Deploy. Accelerate.</h1>
+            <p className="mt-5 max-w-xl text-xl leading-relaxed text-fg-muted">
+              Everything you need to build AI at the edge with NVIDIA® Jetson™: hardware-verified commands, containers, models and labs.
             </p>
-            <p className="mt-2 max-w-xl text-[15px] text-fg-muted">
-              Explore hardware-verified tutorials, commands, containers, AI models and real-world projects.
-            </p>
-            <div className="mt-7 max-w-xl">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/devices/" size="lg">Explore Jetson</ButtonLink>
+              <ButtonLink href="/commands/" size="lg" variant="secondary"><Terminal /> Browse Commands</ButtonLink>
+            </div>
+            <div className="mt-8 max-w-xl">
               <SearchTrigger large />
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="text-xs text-fg-subtle">Try:</span>
                 {["Jetson Thor", "Ollama", "CUDA", "Docker", "TensorRT", "ROS 2"].map((q) => <SearchChip key={q} q={q} />)}
               </div>
             </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/devices/" size="lg">Explore Jetson <ArrowRight /></ButtonLink>
-              <ButtonLink href="/commands/" size="lg" variant="secondary"><Terminal /> Browse Commands</ButtonLink>
-            </div>
           </div>
-          <div className="relative">
-            <div className="rounded-xl border border-border bg-bg p-3">
-              <DeviceArt family="Thor" />
-            </div>
-            <div className="-mt-10 ml-6 mr-0 sm:ml-12">
-              <EvidenceTerminal id="jetson-agx-thor/2026-12-26/nvidia-smi-list" evidence={heroEvidence} compact />
-              <p className="mt-2 text-right text-[11px] text-fg-subtle">Real output from our lab device. Illustration is schematic.</p>
-            </div>
+          <div>
+            <DeviceScene />
+            <p className="mt-3 text-center text-[11px] text-fg-subtle">Illustrations, not product photos. An independent community site.</p>
           </div>
+        </div>
+      </section>
+
+      {/* Primary paths */}
+      <section className="bg-bg">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 pt-20 sm:px-6 md:grid-cols-2 lg:px-8">
+          {[
+            { title: "Explore Commands", desc: "A searchable reference of Jetson commands, each with real output captured on our lab hardware.", href: "/commands/", label: "Browse all commands", Icon: Terminal },
+            { title: "Explore Hands-on Labs", desc: "Step-by-step guides you can follow on your own Jetson, validated end to end on a physical device.", href: "/labs/", label: "Browse all labs", Icon: BookOpen },
+          ].map(({ title, desc, href, label, Icon }) => (
+            <Link key={title} href={href} className="group relative overflow-hidden rounded-2xl border border-border bg-muted p-8 transition-all hover:-translate-y-0.5 hover:border-accent-ring hover:shadow-[0_8px_24px_-10px_rgb(0_0_0/0.15)]">
+              <span className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-accent-soft" aria-hidden />
+              <span className="relative flex size-14 items-center justify-center rounded-xl bg-accent-soft text-accent"><Icon className="size-6" /></span>
+              <h2 className="relative mt-6 text-2xl font-bold tracking-tight">{title}</h2>
+              <p className="relative mt-3 text-[17px] leading-relaxed text-fg-muted">{desc}</p>
+              <span className="relative mt-6 inline-flex items-center gap-1.5 font-semibold text-accent">{label} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -104,14 +112,14 @@ export default function Home() {
       </Section>
 
       {/* 3. Toolkit */}
-      <Section id="toolkit" eyebrow="Developer toolkit" title="Everything in one place" muted>
+      <Section id="toolkit" eyebrow="Developer toolkit" title="Quick access" description="Jump straight to what you need." muted>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {toolkit.map(({ title, desc, href, Icon }) => (
-            <Link key={title} href={href} className="group flex items-start gap-3 rounded-lg border border-border bg-bg p-4 transition-colors hover:border-accent-ring">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent"><Icon className="size-[18px]" /></span>
+            <Link key={title} href={href} className="group flex flex-col gap-4 rounded-xl border border-border bg-bg p-5 transition-all hover:-translate-y-0.5 hover:border-accent-ring hover:shadow-[0_6px_20px_-8px_rgb(0_0_0/0.12)]">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"><Icon className="size-5" /></span>
               <span>
-                <span className="block text-sm font-semibold">{title}</span>
-                <span className="block text-xs text-fg-muted">{desc}</span>
+                <span className="block text-base font-bold">{title}</span>
+                <span className="mt-1 block text-sm text-fg-muted">{desc}</span>
               </span>
             </Link>
           ))}
@@ -145,7 +153,7 @@ export default function Home() {
       {/* 7. Benchmark lab */}
       <Section id="benchmarks" eyebrow="Jetson Thor Benchmark Lab" title="Measured, not marketed" muted href="/benchmarks/" linkLabel="Methodology">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <div className="rounded-lg border border-border bg-bg p-5">
+          <div className="rounded-xl border border-border bg-bg p-6">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold">Idle baseline: Jetson AGX Thor, 120W mode</h3>
               <ValidationBadge status="hardware-verified" />
@@ -160,7 +168,7 @@ export default function Home() {
               ))}
             </dl>
           </div>
-          <div className="rounded-lg border border-dashed border-border-strong p-5">
+          <div className="rounded-xl border border-dashed border-border-strong bg-bg p-6">
             <BarChart3 className="size-5 text-fg-subtle" />
             <h3 className="mt-3 font-semibold">No inference benchmarks published yet</h3>
             <p className="mt-2 text-sm text-fg-muted">
@@ -176,7 +184,7 @@ export default function Home() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {latest.map((i) => (
             <li key={i.href}>
-              <Link href={i.href} className="flex h-full flex-col rounded-lg border border-border bg-surface p-5 transition-colors hover:border-accent-ring">
+              <Link href={i.href} className="flex h-full flex-col rounded-xl border border-border bg-muted p-6 transition-all hover:-translate-y-0.5 hover:border-accent-ring hover:shadow-[0_6px_20px_-8px_rgb(0_0_0/0.12)]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-fg-subtle">{i.kind}</span>
                   <ValidationBadge status={i.status} />
@@ -194,7 +202,7 @@ export default function Home() {
       <Section id="projects" eyebrow="Community projects" title="Open-source Jetson projects worth knowing" muted href="/projects/" linkLabel="Project showcase">
         <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {projects().slice(0, 3).map((p) => (
-            <li key={p.repo} className="rounded-lg border border-border bg-bg p-4">
+            <li key={p.repo} className="rounded-xl border border-border bg-bg p-5">
               <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold hover:text-accent">
                 <Github className="size-4" /> {p.name}
               </a>
@@ -216,9 +224,9 @@ export default function Home() {
             { title: "Share benchmark results", desc: "Include device, JetPack, model, quantization and method.", href: `${site.github}/issues/new?title=Benchmark:%20`, Icon: Gauge },
             { title: "Subscribe to updates", desc: "RSS feed of new and updated pages. No email required.", href: "/feed.xml", Icon: Rss },
           ].map(({ title, desc, href, Icon }) => (
-            <Link key={title} href={href} className="flex items-start gap-3 rounded-lg border border-border bg-surface p-4 transition-colors hover:border-accent-ring" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
-              <Icon className="mt-0.5 size-5 shrink-0 text-accent" />
-              <span><span className="block text-sm font-semibold">{title}</span><span className="block text-xs text-fg-muted">{desc}</span></span>
+            <Link key={title} href={href} className="flex items-start gap-4 rounded-xl border border-border bg-muted p-5 transition-all hover:-translate-y-0.5 hover:border-accent-ring hover:shadow-[0_6px_20px_-8px_rgb(0_0_0/0.12)]" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"><Icon className="size-5" /></span>
+              <span><span className="block font-bold">{title}</span><span className="mt-1 block text-sm text-fg-muted">{desc}</span></span>
             </Link>
           ))}
         </div>

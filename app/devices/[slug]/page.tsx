@@ -42,7 +42,7 @@ export default async function DevicePage({ params }: PageProps<"/devices/[slug]"
       next={all[i + 1] && { href: `/devices/${all[i + 1].slug}/`, title: all[i + 1].data.title }}
     >
       <section>
-        <div className="grid gap-6 rounded-lg border border-border bg-surface p-5 md:grid-cols-[1fr_1.2fr]">
+        <div className="grid items-center gap-6 rounded-xl border border-border bg-muted p-6 md:grid-cols-[1fr_1.2fr]">
           <DeviceArt family={v.family} legacy={v.lifecycle !== "current"} />
           <div>
             <H2 id="specifications">Specifications</H2>
