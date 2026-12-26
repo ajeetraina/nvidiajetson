@@ -15,5 +15,5 @@ export function formatDate(iso: string) {
 }
 
 export function absoluteUrl(path: string) {
-  return new URL(path, "https://nvidiajetson.collabnix.com").toString();
+  return new URL(path, "https://jetson.collabnix.com").toString();
 }

@@ -42,7 +42,7 @@ jobs:
       - name: Check links in built site (internal only)
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --root-dir "${{ github.workspace }}/out" --include-fragments=false "out/**/*.html"
+          args: --offline --no-progress --root-dir "${{ github.workspace }}/out" "out/**/*.html"
           fail: true
       - uses: actions/upload-artifact@v4
         with:
